@@ -2,6 +2,7 @@
   "checkpoint_path": "tinker://601d1c8c-fdb8-51ba-a787-064305647188:train:0/sampler_weights/math_heavy_5k",
   "base_model": "Qwen/Qwen3.5-9B-Base",
   "settings": {
+    "renderer_name": "role_colon",
     "temperature": 0.0,
     "top_p": 1.0,
     "max_tokens": {

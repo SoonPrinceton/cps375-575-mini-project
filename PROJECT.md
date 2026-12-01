@@ -37,7 +37,7 @@ Each team member has a **$250 Tinker budget**. For reference, one full evaluatio
 | Math reasoning | MATH-500 | 500 | Final-answer accuracy, zero-shot; answers checked for mathematical equivalence | 45.0% |
 | Code generation | MBPP (sanitized test split) | 257 | pass@1: share of problems whose generated code passes all tests | 70.0% |
 
-Run these with the provided scripts and default settings (see the [README](README.md)). Staff also evaluate your checkpoint on held-out benchmarks for the same three skills; these are not released and are used only for [relative performance](#benchmark-credit).
+Run these with the provided scripts and default settings (see the [README](README.md)). Default settings include the `role_colon` renderer, which is required; only the final answer is graded, with any `<think>...</think>` block removed (see [Renderer and thinking](README.md#renderer-and-thinking)). Staff also evaluate your checkpoint on held-out benchmarks for the same three skills; these are not released and are used only for [relative performance](#benchmark-credit).
 
 ## Training data and rules
 

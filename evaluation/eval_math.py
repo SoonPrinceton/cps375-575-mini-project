@@ -25,10 +25,8 @@ from inspect_ai.model import GenerateConfig, Model
 from inspect_ai.scorer import CORRECT
 from inspect_evals.math.math import math
 
-from tinker_cookbook.eval.inspect_utils import InspectAPIFromTinkerSampling
-from tinker_cookbook.model_info import get_recommended_renderer_name
-
 from evaluation.math_scorer import math_answer_match
+from evaluation.renderer_utils import AnswerOnlyTinkerAPI, resolve_renderer_name
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -47,7 +45,7 @@ def math500_task(config):
 
 
 async def run(args):
-    renderer_name = args.renderer_name or get_recommended_renderer_name(args.base_model)
+    renderer_name = resolve_renderer_name(args.renderer_name)
     logger.info(f"Model: {args.base_model} | Renderer: {renderer_name}")
 
     sc = tinker.ServiceClient()
@@ -56,7 +54,7 @@ async def run(args):
     else:
         sampling_client = sc.create_sampling_client(base_model=args.base_model).result()
 
-    api = InspectAPIFromTinkerSampling(
+    api = AnswerOnlyTinkerAPI(
         renderer_name=renderer_name,
         model_name=args.base_model,
         sampling_client=sampling_client,

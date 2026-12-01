@@ -12,8 +12,10 @@ from pathlib import Path
 
 
 DATASET = "ali-elganzory/tulu-3-sft-mixture-decontaminated"
+OUTPUT_TOKENIZER_MODEL = "Qwen/Qwen3.5-9B-Base"
 
 CATEGORIES = ("if", "math", "coding")
+EVAL_TASKS = {"if": "ifeval", "math": "math500", "coding": "mbpp"}
 
 # Only retain sources relevant to the three evaluation tasks.
 # No general, safety, multilingual, or GSM8K data.
@@ -251,7 +253,7 @@ def filter_math(source, prompt, response):
 # Sample-level filtering
 # ---------------------------------------------------------------------
 
-def filter_sample(row, category):
+def filter_sample(row, category, tokenizer, max_output_tokens):
     """
     Return None if the sample is accepted.
     Otherwise return a string describing why it was rejected.
@@ -269,14 +271,20 @@ def filter_sample(row, category):
     response = get_assistant_response(messages)
     source = row["source"]
 
+    reason = None
+
     if category == "coding":
-        return filter_coding(source, prompt, response)
+        reason = filter_coding(source, prompt, response)
+    elif category == "math":
+        reason = filter_math(source, prompt, response)
 
-    if category == "math":
-        return filter_math(source, prompt, response)
+    if reason is not None:
+        return reason
 
-    # Persona IF is already designed around verifiable constraints.
-    # No extra heuristic filtering at this stage.
+    output_tokens = tokenizer.encode(response, add_special_tokens=False, verbose=False)
+    if len(output_tokens) > max_output_tokens:
+        return "output_token_limit"
+
     return None
 
 
@@ -317,6 +325,12 @@ def prepare(ds, out, revision=None):
     No train/validation splitting, pooling, sampling, or mixture
     construction is performed here.
     """
+    from evaluation.eval_all import MAX_TOKENS
+    from tinker_cookbook.tokenizer_utils import get_tokenizer
+
+    tokenizer = get_tokenizer(OUTPUT_TOKENIZER_MODEL)
+    output_token_limits = {cat: MAX_TOKENS[task] for cat, task in EVAL_TASKS.items()}
+
     full = out / "full"
     full.mkdir(parents=True, exist_ok=True)
 
@@ -397,7 +411,7 @@ def prepare(ds, out, revision=None):
                 skipped["excluded_source"] += 1
 
             else:
-                reason = filter_sample(row, cat)
+                reason = filter_sample(row, cat, tokenizer, output_token_limits[cat])
 
                 if reason is not None:
                     skipped[reason] += 1
@@ -441,6 +455,10 @@ def prepare(ds, out, revision=None):
         "dataset": DATASET,
         "revision": revision,
         "original_size": len(ds),
+        "output_token_filter": {
+            "tokenizer": OUTPUT_TOKENIZER_MODEL,
+            "max_tokens": output_token_limits,
+        },
 
         "source_mapping": mapping,
         "source_counts": dict(source_counts),

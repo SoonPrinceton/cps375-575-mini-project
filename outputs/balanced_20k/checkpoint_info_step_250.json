@@ -1,0 +1,6 @@
+{
+  "checkpoint_name": "balanced_20k_step_250",
+  "checkpoint_path": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/sampler_weights/balanced_20k_step_250",
+  "training_state_path": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/weights/balanced_20k_step_250",
+  "step": 250
+}

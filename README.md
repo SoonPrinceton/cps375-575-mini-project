@@ -55,6 +55,22 @@ The default generation settings are temperature 0.0 and top-p 1.0. If you change
 
 For **CPS 575** Option A, evaluate the SFT and extension checkpoints separately, using distinct `--output_path` values such as `evaluation/sft_results.json` and `evaluation/extension_results.json`. Preserve these supporting files even if one of the checkpoints is also your final submission.
 
+### Renderer and thinking
+
+_Updated December 1, 2026._
+
+All evaluations use the `role_colon` renderer, which formats prompts as plain text (`User: ...` / `Assistant: ...`). It is the default. `eval_all` rejects any other renderer and records the renderer in `submission.json` (`settings.renderer_name`). Fine-tune with `role_colon` as well: a model evaluated in a different format than it was trained in usually performs much worse. Staff reruns and held-out evaluations use the same setup.
+
+Only the final answer is graded:
+
+- Any `<think>...</think>` block in the output is removed before scoring.
+- If the thinking never closes (for example, because the response hit the token limit), the answer is graded as empty.
+- Responses without think tags are graded exactly as generated.
+
+Thinking tokens count toward the fixed generation limits, so keep reasoning short enough to leave room for the answer, especially within IFEval's 1,024 tokens.
+
+If you generated `submission.json` before this update, rerun the evaluation with the updated scripts. Gradescope only accepts submissions that record `renderer_name`.
+
 ## Submit your results
 
 The final evaluation command writes `evaluation/submission.json`. Make sure the checkpoint it names is published and does not expire (see [submission materials](PROJECT.md#1-submissionjson)), then upload that file to the Gradescope autograder assignment. Submit the report PDF and code ZIP according to the [submission requirements](PROJECT.md#submission), including the supporting SFT and extension results required for **CPS 575** Option A.
@@ -71,6 +87,7 @@ The final evaluation command writes `evaluation/submission.json`. Make sure the 
 | [`evaluation/eval_math.py`](evaluation/eval_math.py) | MATH-500 evaluation, zero-shot |
 | [`evaluation/math_scorer.py`](evaluation/math_scorer.py) | Answer-equivalence scorer used for MATH-500 |
 | [`evaluation/eval_code.py`](evaluation/eval_code.py) | MBPP evaluation with local code execution |
+| [`evaluation/renderer_utils.py`](evaluation/renderer_utils.py) | Renderer check and answer-only grading (thinking removed) |
 | [`evaluation/run_eval.sh`](evaluation/run_eval.sh) | Shortcut for evaluating a checkpoint |
 | [`requirements.txt`](requirements.txt) | Pinned dependencies |
 

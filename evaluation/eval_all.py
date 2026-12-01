@@ -19,7 +19,7 @@ import logging
 import os
 from dotenv import load_dotenv
 
-from tinker_cookbook.model_info import get_recommended_renderer_name
+from evaluation.renderer_utils import resolve_renderer_name
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -31,8 +31,7 @@ MAX_TOKENS = {"ifeval": 1024, "math500": 4096, "mbpp": 4096}
 async def run_core(base_model, checkpoint_path, renderer_name, temperature,
                    top_p, limit, log_dir, verbose):
     """Run core 3 tasks for a single model/checkpoint. Returns (all_metrics, task_results)."""
-    if not renderer_name:
-        renderer_name = get_recommended_renderer_name(base_model)
+    renderer_name = resolve_renderer_name(renderer_name)
     label = checkpoint_path or f"base:{base_model}"
     logger.info(f"Evaluating: {label}")
     logger.info(f"Renderer: {renderer_name} | temperature={temperature} top_p={top_p}")
@@ -145,7 +144,8 @@ def main():
                     help="Tinker checkpoint path to evaluate")
     p.add_argument("--base_model", type=str, default="Qwen/Qwen3.5-9B-Base",
                     help="Base model for the checkpoint (used for tokenizer/renderer)")
-    p.add_argument("--renderer_name", type=str, default=None)
+    p.add_argument("--renderer_name", type=str, default=None,
+                    help="Must be role_colon (the default and the only allowed renderer)")
     p.add_argument("--temperature", type=float, default=0.0,
                     help="Sampling temperature (default: 0.0 = greedy)")
     p.add_argument("--top_p", type=float, default=1.0,
@@ -162,10 +162,14 @@ def main():
 
     if args.checkpoint_path:
         # Checkpoint mode: evaluate one checkpoint, save submission.json
+        try:
+            renderer_name = resolve_renderer_name(args.renderer_name)
+        except ValueError as e:
+            p.error(str(e))
         metrics, task_results = asyncio.run(run_core(
             base_model=args.base_model,
             checkpoint_path=args.checkpoint_path,
-            renderer_name=args.renderer_name,
+            renderer_name=renderer_name,
             temperature=args.temperature,
             top_p=args.top_p,
             limit=args.limit,
@@ -176,6 +180,7 @@ def main():
             "checkpoint_path": args.checkpoint_path,
             "base_model": args.base_model,
             "settings": {
+                "renderer_name": renderer_name,
                 "temperature": args.temperature,
                 "top_p": args.top_p,
                 "max_tokens": MAX_TOKENS,
