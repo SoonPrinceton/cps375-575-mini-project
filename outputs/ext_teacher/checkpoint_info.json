@@ -1,0 +1,25 @@
+{
+  "checkpoint_path": "tinker://d9034261-520e-559f-ba77-68ec14abb2e9:train:0/sampler_weights/ext_teacher",
+  "training_state_path": "tinker://d9034261-520e-559f-ba77-68ec14abb2e9:train:0/weights/ext_teacher",
+  "checkpoint_name": "ext_teacher",
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "train_data": "data/extension/teacher_mix.jsonl",
+  "val_data": "data/validation.jsonl",
+  "init_from": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/weights/balanced_20k_step_750",
+  "training": {
+    "num_epochs": 1,
+    "num_steps": 500,
+    "batch_size": 16,
+    "learning_rate": 5e-05,
+    "lora_rank": 32,
+    "max_length": 4096,
+    "eval_every": 100,
+    "save_every": 250,
+    "seed": 42,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08
+  },
+  "published": true
+}

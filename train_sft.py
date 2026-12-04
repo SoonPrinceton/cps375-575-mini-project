@@ -88,6 +88,9 @@ def main():
     parser.add_argument("--batch_size", type=int, default=4, help="Batch size")
     parser.add_argument("--lr", type=float, default=1e-4, help="Learning rate")
     parser.add_argument("--rank", type=int, default=32, help="LoRA rank")
+    parser.add_argument("--init_from", type=str, default=None,
+                        help="Optional tinker:// training-state path (.../weights/...) to continue training from "
+                             "(weights only, fresh optimizer). Default: start a new LoRA from the base model.")
     parser.add_argument("--checkpoint_name", type=str, default="sft", help="Checkpoint name")
     parser.add_argument("--no_publish", action="store_true", help="Skip publishing")
     parser.add_argument("--output_dir", type=Path, required=True, help="Local experiment directory")
@@ -146,9 +149,13 @@ def main():
     val_data = load_data(args.val_data, renderer, args.max_length)
 
     # Create training client.
-    print(f"Creating LoRA training client (rank={args.rank})...")
     sc = tinker.ServiceClient()
-    tc = sc.create_lora_training_client(base_model=MODEL, rank=args.rank, seed=args.seed).result()
+    if args.init_from:
+        print(f"Continuing from training state: {args.init_from}")
+        tc = sc.create_training_client_from_state(args.init_from).result()
+    else:
+        print(f"Creating LoRA training client (rank={args.rank})...")
+        tc = sc.create_lora_training_client(base_model=MODEL, rank=args.rank, seed=args.seed).result()
     print("  Training client ready")
 
     adam_params = types.AdamParams(learning_rate=args.lr, beta1=0.9, beta2=0.95, eps=1e-8)
@@ -227,6 +234,7 @@ def main():
         "renderer_name": renderer_name,
         "train_data": str(args.train_data),
         "val_data": str(args.val_data),
+        "init_from": args.init_from,
         "training": {
             "num_epochs": args.num_epochs,
             "num_steps": step,

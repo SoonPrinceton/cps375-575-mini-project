@@ -1,0 +1,27 @@
+{
+  "source": "jeggers/competition_math (original, split=train)",
+  "decontaminated_against": "HuggingFaceH4/MATH-500 (test), exact match + 13-gram overlap",
+  "input_rows": 7500,
+  "kept_rows": 7405,
+  "dropped": {
+    "ngram13_overlap_math500": 91,
+    "no_boxed_answer": 4
+  },
+  "kept_by_level": {
+    "Level 1": 558,
+    "Level 2": 1329,
+    "Level 3": 1565,
+    "Level 4": 1665,
+    "Level 5": 2286,
+    "Level ?": 2
+  },
+  "kept_by_type": {
+    "Algebra": 1730,
+    "Counting & Probability": 762,
+    "Geometry": 862,
+    "Intermediate Algebra": 1282,
+    "Number Theory": 863,
+    "Prealgebra": 1199,
+    "Precalculus": 707
+  }
+}

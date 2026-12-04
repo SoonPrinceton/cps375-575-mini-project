@@ -1,0 +1,6 @@
+{
+  "checkpoint_name": "ext_teacher_step_500",
+  "checkpoint_path": "tinker://d9034261-520e-559f-ba77-68ec14abb2e9:train:0/sampler_weights/ext_teacher_step_500",
+  "training_state_path": "tinker://d9034261-520e-559f-ba77-68ec14abb2e9:train:0/weights/ext_teacher_step_500",
+  "step": 500
+}
