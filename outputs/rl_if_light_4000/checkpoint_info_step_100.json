@@ -1,0 +1,28 @@
+{
+  "checkpoint_path": "tinker://4dadda72-312e-5753-bdab-9f0d7d481478:train:0/sampler_weights/rl_if_light_4000_step_100",
+  "training_state_path": "tinker://4dadda72-312e-5753-bdab-9f0d7d481478:train:0/weights/rl_if_light_4000_step_100",
+  "checkpoint_name": "rl_if_light_4000_step_100",
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "sft_checkpoint": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/weights/balanced_20k_step_750",
+  "train_data": "data/rl_mixtures/rl_if_light_4000.jsonl",
+  "max_tokens": {
+    "if": 1024,
+    "math": 4096,
+    "coding": 4096
+  },
+  "if_verifier_revision": "aac3b8f19a81fe95aada455d9c01145bf709cd39",
+  "training": {
+    "num_steps": 100,
+    "optimizer_steps": 100,
+    "learning_rate": 1e-05,
+    "batch_size": 16,
+    "group_size": 8,
+    "save_every": 50,
+    "num_epochs": 1,
+    "temperature": 0.7,
+    "code_image": "python:3.11-slim",
+    "seed": 42
+  },
+  "published": false
+}

@@ -16,6 +16,11 @@ OUTPUT_TOKENIZER_MODEL = "Qwen/Qwen3.5-9B-Base"
 
 CATEGORIES = ("if", "math", "coding")
 EVAL_TASKS = {"if": "ifeval", "math": "math500", "coding": "mbpp"}
+JSONL_LINE_SEPARATORS = str.maketrans({
+    "\u0085": r"\u0085",
+    "\u2028": r"\u2028",
+    "\u2029": r"\u2029",
+})
 
 # Only retain sources relevant to the three evaluation tasks.
 # No general, safety, multilingual, or GSM8K data.
@@ -302,7 +307,8 @@ def record(row, category):
 
 
 def dump_line(f, row):
-    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    # Keep Unicode line separators inside a single physical JSONL record.
+    f.write(json.dumps(row, ensure_ascii=False).translate(JSONL_LINE_SEPARATORS) + "\n")
 
 
 def write_json(path, value):
@@ -559,13 +565,13 @@ def main():
 
     hf_token = os.environ.get("HF_TOKEN")
 
+    # Mixture generation compares this pinned commit with the validation manifest.
     revision = args.revision or HfApi().dataset_info(
         DATASET,
         token=hf_token,
     ).sha
 
     print(f"Dataset: {DATASET}")
-    print(f"Revision: {revision}")
 
     ds = load_dataset(
         DATASET,

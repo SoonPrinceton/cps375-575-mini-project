@@ -7,20 +7,22 @@ import math
 import random
 from pathlib import Path
 
-from prepare_data import CATEGORIES, write_json, prompt_hash
+from prepare_data import CATEGORIES, dump_line, prompt_hash, write_json
 
 
 # ---------------------------------------------------------------------
 # Utilities
 # ---------------------------------------------------------------------
 
-def write_jsonl(path, rows):
+def write_jsonl(path, rows, full_records=False):
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    with path.open("w", encoding="utf-8") as f:
+    with path.open("w", encoding="utf-8", newline="\n") as f:
         for row in rows:
-            output = {"messages": row["messages"]}
-            f.write(json.dumps(output, ensure_ascii=False) + "\n")
+            if full_records:
+                dump_line(f, row)
+            else:
+                f.write(json.dumps({"messages": row["messages"]}, ensure_ascii=False) + "\n")
 
     print(f"{path}: {len(rows):,} rows")
 
@@ -91,8 +93,9 @@ def sample_jsonl(
     rng,
     excluded_ids=None,
     excluded_prompts=None,
+    unique_prompts=False,
 ):
-    """Uniformly sample n eligible rows without replacement."""
+    """Uniformly sample n eligible rows, optionally keeping one row per prompt."""
 
     if n == 0:
         return []
@@ -102,6 +105,8 @@ def sample_jsonl(
 
     if excluded_prompts is None:
         excluded_prompts = set()
+    if unique_prompts:
+        excluded_prompts = set(excluded_prompts)
 
     reservoir = []
     eligible = 0
@@ -116,11 +121,12 @@ def sample_jsonl(
             if row["id"] in excluded_ids:
                 continue
 
-            if (
-                excluded_prompts
-                and prompt_hash(row["messages"]) in excluded_prompts
-            ):
-                continue
+            if unique_prompts or excluded_prompts:
+                key = prompt_hash(row["messages"])
+                if key in excluded_prompts:
+                    continue
+                if unique_prompts:
+                    excluded_prompts.add(key)
 
             eligible += 1
 
@@ -232,11 +238,13 @@ def build_mixture(
     exclude_manifests=None,
     create_validation=False,
     force=False,
+    *,
+    full_records=False,
 ):
     """
     Sample validation or training from cleaned category files.
 
-    Training always excludes the existing validation dataset.
+    Training excludes the fixed validation dataset when one is supplied.
     """
 
     meta_path = output.with_suffix(".manifest.json")
@@ -263,7 +271,7 @@ def build_mixture(
             "Regenerate training mixtures or verify that they are disjoint "
             "before using the new validation set."
         )
-    else:
+    elif validation_path is not None:
         if validation_path.is_file():
             validation_hash = file_sha256(validation_path)
         validation, validation_ids = load_validation(
@@ -287,6 +295,8 @@ def build_mixture(
 
     # 3. Sample each category independently.
     rows = []
+    sampling_ids = set(excluded_ids)
+    sampling_prompts = set(validation_prompts)
 
     for cat, n in zip(CATEGORIES, counts):
         rng = random.Random(f"{seed}:{mode}:{cat}")
@@ -295,11 +305,15 @@ def build_mixture(
             source_dir / f"{cat}.jsonl",
             n,
             rng,
-            excluded_ids=excluded_ids,
-            excluded_prompts=validation_prompts,
+            excluded_ids=sampling_ids,
+            excluded_prompts=sampling_prompts,
+            unique_prompts=full_records,
         )
 
         rows.extend(selected)
+        if full_records:
+            sampling_ids.update(row["id"] for row in selected)
+            sampling_prompts.update(prompt_hash(row["messages"]) for row in selected)
 
         print(f"{label} {cat}: {len(selected):,}")
 
@@ -343,14 +357,17 @@ def build_mixture(
         )
 
     # Detect validation changes during mixture construction.
-    if not create_validation and file_sha256(validation_path) != validation_hash:
+    if (
+        validation_path is not None
+        and not create_validation
+        and file_sha256(validation_path) != validation_hash
+    ):
         raise RuntimeError(
             "Validation changed during mixture construction. "
             "Run the command again with a fixed validation dataset."
         )
 
-    # 5. Save messages separately from sample metadata in both modes.
-    write_jsonl(output, rows)
+    write_jsonl(output, rows, full_records=full_records)
 
     metadata = {
         "dataset": provenance.get("dataset"),
@@ -376,11 +393,12 @@ def build_mixture(
     if create_validation:
         metadata["validation_sha256"] = file_sha256(output)
     else:
+        metadata["excluded_manifests"] = [str(path) for path in exclude_manifests]
+    if validation_path is not None and not create_validation:
         metadata.update({
             "validation_path": str(validation_path),
             "validation_size": len(validation),
             "validation_sha256": validation_hash,
-            "excluded_manifests": [str(path) for path in exclude_manifests],
         })
         print(
             f"\nConfirmed: {len(rows):,} training rows are disjoint "
@@ -398,30 +416,36 @@ def build_mixture(
 # CLI
 # ---------------------------------------------------------------------
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-
-    # Operation mode
-    p.add_argument(
-        "--create-validation",
-        action="store_true",
-        help="Create validation instead of building a training mixture",
+def main(*, rl=False):
+    p = argparse.ArgumentParser(
+        description="Build RL mixtures from cleaned category JSONL files." if rl else __doc__,
     )
+    source_default = Path("data/rl_full" if rl else "data/full")
+    validation_default = Path("data/validation.jsonl")
+    output_help = "Output JSONL path"
+    if not rl:
+        output_help += f"; defaults to {validation_default} in validation mode"
+    p.set_defaults(create_validation=False, validation=None)
+
+    if not rl:
+        p.add_argument(
+            "--create-validation",
+            action="store_true",
+            help="Create validation instead of building a training mixture",
+        )
+        p.add_argument(
+            "--validation",
+            type=Path,
+            default=validation_default,
+            help=f"Existing validation JSONL path (default: {validation_default})",
+        )
 
     # Source data
     p.add_argument(
         "--source-dir",
         type=Path,
-        default=Path("data/full"),
+        default=source_default,
         help="Directory containing cleaned category JSONL files",
-    )
-
-    # Validation arguments
-    p.add_argument(
-        "--validation",
-        type=Path,
-        default=Path("data/validation.jsonl"),
-        help="Existing validation JSONL path (default: data/validation.jsonl)",
     )
 
     # Shared sampling arguments
@@ -429,7 +453,7 @@ def main():
         "--size",
         type=int,
         default=None,
-        help="Total number of samples (required in both modes)",
+        help="Total number of samples",
     )
 
     p.add_argument(
@@ -445,7 +469,7 @@ def main():
         "--output",
         type=Path,
         default=None,
-        help="Output JSONL path; defaults to data/validation.jsonl in validation mode",
+        help=output_help,
     )
 
     p.add_argument(
@@ -473,15 +497,15 @@ def main():
 
     validation_path = a.validation
 
-    if validation_path.suffix != ".jsonl":
+    if validation_path is not None and validation_path.suffix != ".jsonl":
         p.error("--validation must end in .jsonl")
 
     if a.size is None or a.size <= 0:
-        p.error("--size must be positive in both modes")
+        p.error("--size must be positive")
 
     if a.create_validation:
         if a.output is None:
-            a.output = Path("data/validation.jsonl")
+            a.output = validation_default
         if a.exclude_manifest:
             p.error("--exclude-manifest is only used when building training mixtures")
     elif a.output is None:
@@ -497,7 +521,7 @@ def main():
         if not path.is_file():
             p.error(
                 f"Source file not found: {path}. "
-                "Run prepare_data.py first."
+                f"Run {'prepare_rl_data.py' if rl else 'prepare_data.py'} first."
             )
 
     # Protect the original cleaned source data.
@@ -509,17 +533,14 @@ def main():
     source_paths.add(
         (a.source_dir / "manifest.json").resolve()
     )
-
-    validation_paths = {
-        validation_path.resolve(),
-        validation_path.with_suffix(".manifest.json").resolve(),
-    }
-
     meta_path = a.output.with_suffix(".manifest.json")
     protected_paths = source_paths
 
-    if not a.create_validation:
-        protected_paths = protected_paths | validation_paths
+    if validation_path is not None and not a.create_validation:
+        protected_paths.update({
+            validation_path.resolve(),
+            validation_path.with_suffix(".manifest.json").resolve(),
+        })
 
     if (
         a.output.resolve() in protected_paths
@@ -554,6 +575,7 @@ def main():
         exclude_manifests=a.exclude_manifest,
         create_validation=a.create_validation,
         force=a.force,
+        full_records=rl,
     )
 
 

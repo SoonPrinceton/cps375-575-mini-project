@@ -194,6 +194,8 @@ def main():
                         "checkpoint_name": name,
                         "checkpoint_path": sampler.path,
                         "training_state_path": state.path,
+                        "base_model": MODEL,
+                        "renderer_name": renderer_name,
                         "step": step,
                     }, f, indent=2)
 

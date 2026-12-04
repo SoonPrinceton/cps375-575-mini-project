@@ -1,0 +1,30 @@
+{
+  "checkpoint_path": "tinker://e4fbd11f-eb65-597e-8efa-21c80c7d0c00:train:0/sampler_weights/rl_if_light_4000_resume_150",
+  "training_state_path": "tinker://e4fbd11f-eb65-597e-8efa-21c80c7d0c00:train:0/weights/rl_if_light_4000_resume_150",
+  "checkpoint_name": "rl_if_light_4000_resume_150",
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "sft_checkpoint": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/weights/balanced_20k_step_750",
+  "train_data": "data/rl_mixtures/rl_if_light_4000.jsonl",
+  "train_data_sha256": "62a8fc93ea7f4c76f5431f0f703620787a0b9f068fe84dfac04b78a6fad50f38",
+  "max_tokens": {
+    "if": 1024,
+    "math": 4096,
+    "coding": 4096
+  },
+  "if_verifier_revision": "aac3b8f19a81fe95aada455d9c01145bf709cd39",
+  "training": {
+    "num_steps": 250,
+    "optimizer_steps": 250,
+    "learning_rate": 1e-05,
+    "batch_size": 16,
+    "group_size": 8,
+    "save_every": 50,
+    "num_epochs": 1,
+    "temperature": 0.7,
+    "code_image": "python:3.11-slim",
+    "seed": 42
+  },
+  "published": false,
+  "resumed_from": "outputs/rl_if_light_4000/checkpoint_info_step_150.json"
+}
