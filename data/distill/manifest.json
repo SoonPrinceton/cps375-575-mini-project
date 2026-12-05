@@ -1,0 +1,92 @@
+{
+  "settings": {
+    "checkpoint_path": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/sampler_weights/balanced_20k_step_1250",
+    "seed": 42,
+    "requested_per_task": 7500,
+    "scan_limit": 50000,
+    "checkpoint_renderer": "role_colon",
+    "teacher": "Qwen/Qwen3.5-9B",
+    "teacher_renderer": "qwen3_5_disable_thinking",
+    "checkpoint_attempts": 1,
+    "checkpoint_temperature": 0.0,
+    "teacher_attempts": 4,
+    "teacher_temperature": 0.7,
+    "max_output_tokens": {
+      "math": 4096,
+      "if": 1024,
+      "coding": 4096
+    },
+    "code_image": "python:3.11-slim"
+  },
+  "data": {
+    "math": {
+      "source": "jeggers/competition_math",
+      "config": "original",
+      "split": "train",
+      "selected": 7500,
+      "filter_counts": {
+        "source_rows": 7500,
+        "eligible": 7500,
+        "recovered_reference": 4
+      }
+    },
+    "if": {
+      "source": "allenai/IF_multi_constraints_upto5",
+      "config": null,
+      "split": "train",
+      "selected": 7500,
+      "filter_counts": {
+        "source_rows": 50000,
+        "eligible": 50000
+      }
+    },
+    "coding": {
+      "source": "nvidia/OpenCodeInstruct",
+      "config": "train",
+      "split": "train",
+      "selected": 15000,
+      "filter_counts": {
+        "source_rows": 50000,
+        "reference_failed_tests": 31967,
+        "eligible": 15738,
+        "benchmark_overlap": 2295
+      },
+      "extensions": [
+        {
+          "added": 7500,
+          "scan_limit": 50000,
+          "filter_counts": {
+            "source_rows": 50000,
+            "reference_failed_tests": 31967,
+            "eligible": 15738,
+            "duplicate_coding_prompt": 7520,
+            "benchmark_overlap": 2295
+          }
+        }
+      ]
+    }
+  },
+  "results": {
+    "math": {
+      "checkpoint_samples": 7500,
+      "teacher_samples": 4523,
+      "checkpoint_passed": 4956,
+      "accepted_teacher": 2050,
+      "no_verified_answer": 494
+    },
+    "if": {
+      "checkpoint_samples": 7500,
+      "teacher_samples": 20660,
+      "accepted_teacher": 1735,
+      "no_verified_answer": 4454,
+      "checkpoint_passed": 1311
+    },
+    "coding": {
+      "checkpoint_samples": 15000,
+      "teacher_samples": 17121,
+      "checkpoint_passed": 9506,
+      "no_verified_answer": 3566,
+      "accepted_teacher": 1928
+    }
+  }
+}

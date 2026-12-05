@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "checkpoint_path": null,
+    "seed": 42,
+    "requested_per_task": {
+      "math": 7500,
+      "if": 7500,
+      "coding": 7500
+    },
+    "scan_limit": 50000,
+    "checkpoint_renderer": "role_colon",
+    "teacher": "Qwen/Qwen3.5-9B",
+    "teacher_renderer": "qwen3_5_disable_thinking",
+    "checkpoint_attempts": 0,
+    "checkpoint_temperature": 0.0,
+    "teacher_attempts": 4,
+    "teacher_temperature": 0.7,
+    "max_output_tokens": {
+      "math": 4096,
+      "if": 1024,
+      "coding": 4096
+    },
+    "code_image": "python:3.11-slim",
+    "coding_reasoning_from": "/Users/soonprinceton/Projects/Duke/cps375-575-mini-project/data/distill",
+    "teacher_instruction": "You are an expert Python programmer. Solve the given programming problem accurately.\n\nBefore writing the code, provide a concise reasoning paragraph of approximately 50–150 words. Focus on:\n\n- The exact task requirements and important constraints.\n- The key algorithm or implementation strategy.\n- Potential edge cases and common implementation mistakes.\n- A brief verification of the logic.\n\nAvoid lengthy explanations, unnecessary background, and alternative solutions.\n\nThen provide the complete, executable Python solution in a single fenced Python code block. Preserve the required function signature and return type."
+  },
+  "data": {
+    "coding": {
+      "selected": 1928,
+      "source_checkpoint": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/sampler_weights/balanced_20k_step_1250"
+    }
+  },
+  "results": {
+    "math": {
+      "copied_from_source": 2050
+    },
+    "if": {
+      "copied_from_source": 1735
+    },
+    "coding": {
+      "reused_checkpoint_failures": 1928,
+      "teacher_samples": 3567,
+      "accepted_teacher": 1563,
+      "no_verified_answer": 365
+    }
+  }
+}

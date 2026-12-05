@@ -29,4 +29,7 @@ evaluation/checkpoint_info.json
 .env
 
 # data
-data/
+data/*
+
+!data/distill
+!data/distill_coding_reasoning
