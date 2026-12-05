@@ -1,0 +1,25 @@
+{
+  "checkpoint_path": "tinker://29ba85ea-78d4-57e8-83c7-f477dd4fe105:train:0/sampler_weights/distill",
+  "training_state_path": "tinker://29ba85ea-78d4-57e8-83c7-f477dd4fe105:train:0/weights/distill",
+  "checkpoint_name": "distill",
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "train_data": "data/distill/distill.jsonl",
+  "val_data": "data/validation.jsonl",
+  "training": {
+    "num_epochs": 1,
+    "num_steps": 298,
+    "batch_size": 16,
+    "learning_rate": 0.0001,
+    "lora_rank": 32,
+    "max_length": 4096,
+    "eval_every": 100,
+    "save_every": 0,
+    "seed": 42,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08
+  },
+  "published": false,
+  "source_training_state_path": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/weights/balanced_20k_step_1250"
+}

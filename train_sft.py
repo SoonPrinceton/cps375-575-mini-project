@@ -1,8 +1,12 @@
-"""Train SFT on messages-only JSONL data, save checkpoints, and optionally publish.
+r"""Train SFT on messages-only JSONL data, save checkpoints, and optionally publish.
 
 Usage:
     python train_sft.py --train_data data/mixtures/balanced_5k.jsonl \
         --output_dir outputs/balanced_5k --checkpoint_name balanced_5k --no_publish
+
+    python train_sft.py --train_data data/distill/distill.jsonl \
+        --load_checkpoint outputs/balanced_20k/checkpoint_info_step_1250.json \
+        --output_dir outputs/distill_sft --checkpoint_name distill_sft --no_publish
 """
 
 import argparse
@@ -21,6 +25,22 @@ from dotenv import load_dotenv
 from tqdm.auto import tqdm
 
 MODEL = "Qwen/Qwen3.5-9B-Base"  # the only model allowed for the graded submission
+
+
+def resolve_training_state(checkpoint):
+    """Read a training-state URI directly or from checkpoint metadata."""
+    state = checkpoint
+    if not checkpoint.startswith("tinker://"):
+        with Path(checkpoint).open(encoding="utf-8") as handle:
+            info = json.load(handle)
+        if not isinstance(info, dict):
+            raise ValueError("Checkpoint metadata must be a JSON object")
+        if info.get("base_model", MODEL) != MODEL:
+            raise ValueError(f"Checkpoint must use {MODEL}")
+        state = info.get("training_state_path")
+    if not isinstance(state, str) or not state.startswith("tinker://") or "/weights/" not in state:
+        raise ValueError("Provide a Tinker training_state_path (.../weights/...) or its checkpoint_info JSON")
+    return state
 
 
 def load_data(path, renderer, max_length):
@@ -87,7 +107,9 @@ def main():
                         help="Save sampler and training checkpoints every N steps (0 disables periodic saves)")
     parser.add_argument("--batch_size", type=int, default=4, help="Batch size")
     parser.add_argument("--lr", type=float, default=1e-4, help="Learning rate")
-    parser.add_argument("--rank", type=int, default=32, help="LoRA rank")
+    parser.add_argument("--rank", type=int, default=32, help="LoRA rank for a fresh adapter")
+    parser.add_argument("--load_checkpoint", metavar="STATE_OR_JSON",
+                        help="Start from a Tinker training-state URI or checkpoint_info JSON with a fresh optimizer")
     parser.add_argument("--checkpoint_name", type=str, default="sft", help="Checkpoint name")
     parser.add_argument("--no_publish", action="store_true", help="Skip publishing")
     parser.add_argument("--output_dir", type=Path, required=True, help="Local experiment directory")
@@ -107,6 +129,14 @@ def main():
             parser.error(f"Dataset not found: {path}")
     if args.output_dir.exists() or args.output_dir.is_symlink():
         parser.error(f"Output directory already exists: {args.output_dir}. Choose a new --output_dir.")
+
+    source_state = None
+    if args.load_checkpoint:
+        try:
+            source_state = resolve_training_state(args.load_checkpoint)
+        except (OSError, ValueError) as exc:
+            parser.error(f"--load_checkpoint: {exc}")
+    source_info = {"source_training_state_path": source_state} if source_state else {}
 
     # Check both sampler and training checkpoints across the user's training runs.
     offset = 0
@@ -145,11 +175,19 @@ def main():
     print("Preparing validation data...")
     val_data = load_data(args.val_data, renderer, args.max_length)
 
-    # Create training client.
-    print(f"Creating LoRA training client (rank={args.rank})...")
     sc = tinker.ServiceClient()
-    tc = sc.create_lora_training_client(base_model=MODEL, rank=args.rank, seed=args.seed).result()
-    print("  Training client ready")
+    if source_state:
+        print(f"Loading LoRA weights from {source_state} with a fresh optimizer...")
+        tc = sc.create_training_client_from_state(source_state).result()
+        checkpoint_model = tc.get_info()
+        if checkpoint_model.model_data.model_name != MODEL:
+            parser.error(f"Checkpoint must use {MODEL}; found {checkpoint_model.model_data.model_name}")
+        lora_rank = checkpoint_model.lora_rank
+    else:
+        lora_rank = args.rank
+        print(f"Creating LoRA training client (rank={lora_rank})...")
+        tc = sc.create_lora_training_client(base_model=MODEL, rank=lora_rank, seed=args.seed).result()
+    print(f"  Training client ready (rank={lora_rank})")
 
     adam_params = types.AdamParams(learning_rate=args.lr, beta1=0.9, beta2=0.95, eps=1e-8)
     steps_per_epoch = (len(all_data) + args.batch_size - 1) // args.batch_size
@@ -195,6 +233,7 @@ def main():
                         "checkpoint_path": sampler.path,
                         "training_state_path": state.path,
                         "step": step,
+                        **source_info,
                     }, f, indent=2)
 
             # The final step always evaluates, even between regular intervals.
@@ -232,7 +271,7 @@ def main():
             "num_steps": step,
             "batch_size": args.batch_size,
             "learning_rate": args.lr,
-            "lora_rank": args.rank,
+            "lora_rank": lora_rank,
             "max_length": args.max_length,
             "eval_every": args.eval_every,
             "save_every": args.save_every,
@@ -242,6 +281,7 @@ def main():
             "eps": 1e-8,
         },
         "published": False,
+        **source_info,
     }
     info_path = args.output_dir / "checkpoint_info.json"
     with info_path.open("w", encoding="utf-8") as f:
