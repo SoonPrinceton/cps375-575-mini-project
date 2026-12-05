@@ -5,7 +5,7 @@ Usage:
         --output_dir outputs/balanced_5k --checkpoint_name balanced_5k --no_publish
 
     python train_sft.py --train_data data/distill/distill.jsonl \
-        --load_checkpoint outputs/balanced_20k/checkpoint_info_step_1250.json \
+        --init_from tinker://run-id/weights/checkpoint \
         --output_dir outputs/distill_sft --checkpoint_name distill_sft --no_publish
 """
 
@@ -25,22 +25,6 @@ from dotenv import load_dotenv
 from tqdm.auto import tqdm
 
 MODEL = "Qwen/Qwen3.5-9B-Base"  # the only model allowed for the graded submission
-
-
-def resolve_training_state(checkpoint):
-    """Read a training-state URI directly or from checkpoint metadata."""
-    state = checkpoint
-    if not checkpoint.startswith("tinker://"):
-        with Path(checkpoint).open(encoding="utf-8") as handle:
-            info = json.load(handle)
-        if not isinstance(info, dict):
-            raise ValueError("Checkpoint metadata must be a JSON object")
-        if info.get("base_model", MODEL) != MODEL:
-            raise ValueError(f"Checkpoint must use {MODEL}")
-        state = info.get("training_state_path")
-    if not isinstance(state, str) or not state.startswith("tinker://") or "/weights/" not in state:
-        raise ValueError("Provide a Tinker training_state_path (.../weights/...) or its checkpoint_info JSON")
-    return state
 
 
 def load_data(path, renderer, max_length):
@@ -108,8 +92,9 @@ def main():
     parser.add_argument("--batch_size", type=int, default=4, help="Batch size")
     parser.add_argument("--lr", type=float, default=1e-4, help="Learning rate")
     parser.add_argument("--rank", type=int, default=32, help="LoRA rank for a fresh adapter")
-    parser.add_argument("--load_checkpoint", metavar="STATE_OR_JSON",
-                        help="Start from a Tinker training-state URI or checkpoint_info JSON with a fresh optimizer")
+    parser.add_argument("--init_from", type=str, default=None,
+                        help="Optional tinker:// training-state path (.../weights/...) to continue training from "
+                             "(weights only, fresh optimizer). Default: start a new LoRA from the base model.")
     parser.add_argument("--checkpoint_name", type=str, default="sft", help="Checkpoint name")
     parser.add_argument("--no_publish", action="store_true", help="Skip publishing")
     parser.add_argument("--output_dir", type=Path, required=True, help="Local experiment directory")
@@ -130,13 +115,8 @@ def main():
     if args.output_dir.exists() or args.output_dir.is_symlink():
         parser.error(f"Output directory already exists: {args.output_dir}. Choose a new --output_dir.")
 
-    source_state = None
-    if args.load_checkpoint:
-        try:
-            source_state = resolve_training_state(args.load_checkpoint)
-        except (OSError, ValueError) as exc:
-            parser.error(f"--load_checkpoint: {exc}")
-    source_info = {"source_training_state_path": source_state} if source_state else {}
+    if args.init_from is not None and (not args.init_from.startswith("tinker://") or "/weights/" not in args.init_from):
+        parser.error("--init_from must be the Tinker training_state_path (.../weights/...) from checkpoint_info")
 
     # Check both sampler and training checkpoints across the user's training runs.
     offset = 0
@@ -175,10 +155,11 @@ def main():
     print("Preparing validation data...")
     val_data = load_data(args.val_data, renderer, args.max_length)
 
+    # Create training client.
     sc = tinker.ServiceClient()
-    if source_state:
-        print(f"Loading LoRA weights from {source_state} with a fresh optimizer...")
-        tc = sc.create_training_client_from_state(source_state).result()
+    if args.init_from:
+        print(f"Loading LoRA weights from {args.init_from} with a fresh optimizer...")
+        tc = sc.create_training_client_from_state(args.init_from).result()
         checkpoint_model = tc.get_info()
         if checkpoint_model.model_data.model_name != MODEL:
             parser.error(f"Checkpoint must use {MODEL}; found {checkpoint_model.model_data.model_name}")
@@ -233,7 +214,7 @@ def main():
                         "checkpoint_path": sampler.path,
                         "training_state_path": state.path,
                         "step": step,
-                        **source_info,
+                        "init_from": args.init_from,
                     }, f, indent=2)
 
             # The final step always evaluates, even between regular intervals.
@@ -266,6 +247,7 @@ def main():
         "renderer_name": renderer_name,
         "train_data": str(args.train_data),
         "val_data": str(args.val_data),
+        "init_from": args.init_from,
         "training": {
             "num_epochs": args.num_epochs,
             "num_steps": step,
@@ -281,7 +263,6 @@ def main():
             "eps": 1e-8,
         },
         "published": False,
-        **source_info,
     }
     info_path = args.output_dir / "checkpoint_info.json"
     with info_path.open("w", encoding="utf-8") as f:

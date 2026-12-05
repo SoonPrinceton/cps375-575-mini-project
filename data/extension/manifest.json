@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    "human",
+    "self",
+    "teacher"
+  ],
+  "math_problems": 4000,
+  "math_problem_ids_identical_across_conditions": true,
+  "math_levels": {
+    "Level 1": 371,
+    "Level 2": 819,
+    "Level 3": 976,
+    "Level 4": 945,
+    "Level 5": 889
+  },
+  "if_replay": 2000,
+  "code_replay": 2000,
+  "replay_identical_across_conditions": true,
+  "validation_rows_excluded_from_replay": true,
+  "sources": {
+    "self": "outputs/distill_step750/distill_math.jsonl",
+    "teacher": "outputs/distill_teacher/distill_math.jsonl",
+    "human": "data/math_train/math_train.jsonl",
+    "if": "data/full/if.jsonl",
+    "code": "data/full/coding.jsonl"
+  },
+  "seed": 42
+}

@@ -1,0 +1,6 @@
+{
+  "checkpoint_name": "ext_human_step_500",
+  "checkpoint_path": "tinker://52e2decc-a020-576d-8ba6-264816824433:train:0/sampler_weights/ext_human_step_500",
+  "training_state_path": "tinker://52e2decc-a020-576d-8ba6-264816824433:train:0/weights/ext_human_step_500",
+  "step": 500
+}

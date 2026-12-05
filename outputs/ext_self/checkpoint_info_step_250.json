@@ -1,0 +1,6 @@
+{
+  "checkpoint_name": "ext_self_step_250",
+  "checkpoint_path": "tinker://5a544462-e348-5504-81e4-47cbf98f7159:train:0/sampler_weights/ext_self_step_250",
+  "training_state_path": "tinker://5a544462-e348-5504-81e4-47cbf98f7159:train:0/weights/ext_self_step_250",
+  "step": 250
+}
