@@ -30,6 +30,7 @@ evaluation/checkpoint_info.json
 
 # data
 data/*
+*.sqlite3
 
 !data/distill
 !data/distill_coding_reasoning
