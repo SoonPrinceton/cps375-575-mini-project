@@ -16,12 +16,9 @@ import logging
 import os
 
 import tinker
-from inspect_ai import Task, eval_async
+from inspect_ai import eval_async
 from inspect_ai.log import read_eval_log
 from inspect_ai.model import GenerateConfig, Model
-from inspect_ai.solver import generate
-from inspect_evals.ifeval.ifeval import instruction_following, record_to_sample
-from inspect_evals.utils.huggingface import hf_dataset
 
 from evaluation.renderer_utils import AnswerOnlyTinkerAPI, resolve_renderer_name
 
@@ -30,22 +27,6 @@ logger = logging.getLogger(__name__)
 
 EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
 TASK = "inspect_evals/ifeval"
-
-
-def ifeval_sample(record):
-    """Accept both HF kwargs schemas without changing prompts or scoring."""
-    normalized = dict(record)
-    normalized['kwargs'] = [json.loads(value) if isinstance(value,str) else value for value in record['kwargs']]
-    return record_to_sample(normalized)
-
-
-def ifeval_task():
-    # Same dataset, solver, scorer and version as Inspect's registered IFEval
-    # task; newer dataset revisions serialize kwargs dictionaries as JSON.
-    return Task(
-        dataset=hf_dataset(path='google/IFEval',split='train',sample_fields=ifeval_sample),
-        solver=[generate()],scorer=instruction_following(),version='1.0.1',
-    )
 
 
 async def run(args):
@@ -75,7 +56,7 @@ async def run(args):
 
     log_dir = args.log_dir or os.path.join(EVAL_DIR, "inspect-logs")
     results = await eval_async(
-        tasks=[ifeval_task()],
+        tasks=[TASK],
         model=[model],
         limit=args.limit,
         debug_errors=True,

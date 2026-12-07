@@ -1,0 +1,4 @@
+# Local caches and generated experiment files
+data/*
+!data/grpo_formal_20261206/
+outputs/
