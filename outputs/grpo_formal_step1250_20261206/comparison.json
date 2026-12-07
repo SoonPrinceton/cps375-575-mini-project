@@ -1,0 +1,28 @@
+{
+  "sft_checkpoint": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/sampler_weights/balanced_20k_step_1250",
+  "grpo_checkpoint": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/sampler_weights/grpo1250_formal_20261206_step_150",
+  "scores": {
+    "ifeval": {
+      "sft_percent": 77.32754646560016,
+      "grpo_percent": 81.2680354791952,
+      "delta_percentage_points": 3.940489013595039
+    },
+    "math500": {
+      "sft_percent": 79.80000000000001,
+      "grpo_percent": 79.2,
+      "delta_percentage_points": -0.6000000000000005
+    },
+    "mbpp": {
+      "sft_percent": 78.59922178988327,
+      "grpo_percent": 76.26459143968872,
+      "delta_percentage_points": -2.3346303501945553
+    }
+  },
+  "means": {
+    "sft_percent": 78.57558941849449,
+    "grpo_percent": 78.91087563962797
+  },
+  "selection": "Balanced independent train-derived math+IF development; full three-task evaluation after checkpoint selection",
+  "code_reward_during_training": false,
+  "sft_code_flags_unchanged_under_protected_execution": true
+}

@@ -1,0 +1,9 @@
+{
+  "commit": "aac3b8f19a81fe95aada455d9c01145bf709cd39",
+  "download_url": "https://raw.githubusercontent.com/allenai/open-instruct/aac3b8f19a81fe95aada455d9c01145bf709cd39/open_instruct/if_functions.py",
+  "local_path": "vendor/ai2_if_functions.py",
+  "normalization_adapter": "formal_grpo_rewards.prepare_if_label",
+  "repository": "https://github.com/allenai/open-instruct",
+  "sha256": "9a0912f3475ce3b48b82b017bebb6f31bad443a2699e4277d7739bffe1f16f19",
+  "source_path": "open_instruct/if_functions.py"
+}

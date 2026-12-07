@@ -1,0 +1,27 @@
+{
+  "iteration": 150,
+  "optimizer_steps": 300,
+  "training_state_path": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/weights/grpo1250_formal_20261206_step_150",
+  "checkpoint_path": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/sampler_weights/grpo1250_formal_20261206_step_150",
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "development": {
+    "label": "step_150",
+    "macro_accuracy": 0.685,
+    "domains": {
+      "if": {
+        "correct": 116,
+        "count": 200,
+        "accuracy": 0.58
+      },
+      "math": {
+        "correct": 158,
+        "count": 200,
+        "accuracy": 0.79
+      }
+    },
+    "estimated_usd": 21.242744646000002
+  },
+  "regression_guard_passed": true,
+  "published": false
+}

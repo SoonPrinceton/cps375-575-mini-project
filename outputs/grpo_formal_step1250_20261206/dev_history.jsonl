@@ -1,0 +1,9 @@
+{"label": "sft_step1250", "macro_accuracy": 0.6175, "domains": {"if": {"correct": 89, "count": 200, "accuracy": 0.445}, "math": {"correct": 158, "count": 200, "accuracy": 0.79}}, "estimated_usd": 1.155221334}
+{"label": "step_20", "macro_accuracy": 0.61, "domains": {"if": {"correct": 89, "count": 200, "accuracy": 0.445}, "math": {"correct": 155, "count": 200, "accuracy": 0.775}}, "estimated_usd": 3.6023116890000004}
+{"label": "step_40", "macro_accuracy": 0.6175, "domains": {"if": {"correct": 91, "count": 200, "accuracy": 0.455}, "math": {"correct": 156, "count": 200, "accuracy": 0.78}}, "estimated_usd": 6.297213796}
+{"label": "step_60", "macro_accuracy": 0.63, "domains": {"if": {"correct": 96, "count": 200, "accuracy": 0.48}, "math": {"correct": 156, "count": 200, "accuracy": 0.78}}, "estimated_usd": 9.159205835000002}
+{"label": "step_80", "macro_accuracy": 0.6425000000000001, "domains": {"if": {"correct": 98, "count": 200, "accuracy": 0.49}, "math": {"correct": 159, "count": 200, "accuracy": 0.795}}, "estimated_usd": 11.720394847000001}
+{"label": "step_100", "macro_accuracy": 0.64, "domains": {"if": {"correct": 101, "count": 200, "accuracy": 0.505}, "math": {"correct": 155, "count": 200, "accuracy": 0.775}}, "estimated_usd": 14.510014161}
+{"label": "step_120", "macro_accuracy": 0.655, "domains": {"if": {"correct": 106, "count": 200, "accuracy": 0.53}, "math": {"correct": 156, "count": 200, "accuracy": 0.78}}, "estimated_usd": 17.027642186999998}
+{"label": "step_140", "macro_accuracy": 0.6775, "domains": {"if": {"correct": 112, "count": 200, "accuracy": 0.56}, "math": {"correct": 159, "count": 200, "accuracy": 0.795}}, "estimated_usd": 19.866563051}
+{"label": "step_150", "macro_accuracy": 0.685, "domains": {"if": {"correct": 116, "count": 200, "accuracy": 0.58}, "math": {"correct": 158, "count": 200, "accuracy": 0.79}}, "estimated_usd": 21.242744646000002}

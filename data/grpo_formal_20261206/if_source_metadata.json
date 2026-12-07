@@ -1,0 +1,8 @@
+{
+  "dataset": "allenai/RLVR-IFeval",
+  "revision": "47c03c73621c4aab2b824b7818681117d662770e",
+  "split": "train",
+  "count": 14973,
+  "fingerprint": "932ac6f7b9b57ffe",
+  "features": "{'messages': List({'content': Value('string'), 'role': Value('string')}), 'ground_truth': Value('string'), 'dataset': Value('string'), 'constraint_type': Value('string'), 'constraint': Value('string')}"
+}

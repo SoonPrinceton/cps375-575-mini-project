@@ -1,0 +1,290 @@
+{
+  "passed": true,
+  "verified_at_utc": "2026-12-06T23:25:00.653907+00:00",
+  "verifier_sha256": "313d65a6776e38d3c3db80567a66c3ffc52e28e9f18684d0302ffa4d3ed6450b",
+  "run_dir": "/Users/ziyang/Desktop/cps375-575-mini-project/outputs/grpo_formal_step1250_20261206",
+  "scores": {
+    "ifeval": {
+      "sft_percent": 77.32754646560016,
+      "grpo_percent": 81.2680354791952,
+      "delta_percentage_points": 3.940489013595041
+    },
+    "math500": {
+      "sft_percent": 79.80000000000001,
+      "grpo_percent": 79.2,
+      "delta_percentage_points": -0.6000000000000085
+    },
+    "mbpp": {
+      "sft_percent": 78.59922178988327,
+      "grpo_percent": 76.26459143968872,
+      "delta_percentage_points": -2.3346303501945584
+    }
+  },
+  "means": {
+    "sft_percent": 78.57558941849449,
+    "grpo_percent": 78.91087563962797
+  },
+  "raw_logs": {
+    "reused_sft": {
+      "ifeval": {
+        "file": "/Users/ziyang/Desktop/cps375-575-mini-project/outputs/grpo_step1250_20261204_mixed/eval_logs/sft_results/2026-12-04T19-34-06+00-00_task_DxZ8NDEkMphDm8QwpXHdVk.eval",
+        "sha256": "5135f3a822462dce529fb06c48158225ce9bc6d8aaaec1b8f4b4f60ec3c5d220",
+        "status": "success",
+        "samples": 541,
+        "epochs": [
+          1
+        ],
+        "sample_errors": 0,
+        "missing_scores": 0,
+        "metrics_recomputed": {
+          "prompt_strict_acc": 0.7282809611829945,
+          "prompt_strict_stderr": 0.019143116099594026,
+          "inst_strict_acc": 0.802158273381295,
+          "inst_strict_stderr": 0.014140391079325996,
+          "prompt_loose_acc": 0.744916820702403,
+          "prompt_loose_stderr": 0.018758491950414128,
+          "inst_loose_acc": 0.8177458033573142,
+          "inst_loose_stderr": 0.013605588949719149,
+          "final_acc": 0.7732754646560016,
+          "final_stderr": 0.018579515690571126
+        },
+        "task_version": "1.0.1",
+        "input_tokens": 27929,
+        "output_tokens": 157338,
+        "scorer_diagnostics": {
+          "strict_greater_than_loose_ids": [
+            "1129"
+          ],
+          "letter_frequency_constraints": 33,
+          "nonalphabetic_or_invalid_letter_constraints": 2,
+          "nonalphabetic_or_invalid_letter_sample_ids": [
+            "1122",
+            "1129"
+          ],
+          "strict_greater_than_loose_count": 1,
+          "invalid_letter_sample_count": 2
+        },
+        "model_input_membership_sha256": "aeaca9680cb648f4f98bba5eae161c98ba05aa11d3d56699d2fbcb052ab9116c",
+        "target_membership_sha256": "03b46e14b36fb20b5798349dfd44074ca3d13bb1ba966f8e11e50ffcf86842ac"
+      },
+      "math500": {
+        "file": "/Users/ziyang/Desktop/cps375-575-mini-project/outputs/grpo_step1250_20261204_mixed/eval_logs/sft_results/2026-12-04T19-34-27+00-00_math_h62kSuowxtzkhjePup82Cg.eval",
+        "sha256": "03d1433f7fe4d90c91067d47c4f3abb85e568fb7304d67adfa9136d759e9aa44",
+        "status": "success",
+        "samples": 500,
+        "epochs": [
+          1
+        ],
+        "sample_errors": 0,
+        "missing_scores": 0,
+        "metrics_recomputed": {
+          "accuracy": 0.798,
+          "stderr": 0.01797326003128827
+        },
+        "task_version": "1.0.1",
+        "input_tokens": 86152,
+        "output_tokens": 313522,
+        "model_input_membership_sha256": "daac8999db9fc11c872957b54d3f5c21817375dbd3ae0f1c0437c699d8503d99",
+        "target_membership_sha256": "dc2b1f3c44981eea687ed3a887829130653a14422097a2fbf34956e751397dbc"
+      },
+      "mbpp": {
+        "file": "/Users/ziyang/Desktop/cps375-575-mini-project/outputs/grpo_step1250_20261204_mixed/eval_logs/sft_results/2026-12-04T19-35-09+00-00_mbpp_T7WiUJe5L2krPpVMZu6mtR.eval",
+        "sha256": "83f45797998eca4ac192733c18125d46f0ab69b1be66e8b5eb11b453a894dcc7",
+        "status": "success",
+        "samples": 257,
+        "epochs": [
+          1
+        ],
+        "sample_errors": 0,
+        "missing_scores": 0,
+        "metrics_recomputed": {
+          "accuracy": 0.7859922178988327,
+          "stderr": 0.025633264772473414
+        },
+        "task_version": "1.0.1",
+        "input_tokens": 204078,
+        "output_tokens": 12899,
+        "model_input_membership_sha256": "1607ad0401753b692a4a3b73cdf2654e3105f7d283afb9e87444208703c2c60a",
+        "target_membership_sha256": "431a3e5ccbae1a1d2624a7c117d3c732b9fb09e62d912950beffec08c4fca9d6"
+      }
+    },
+    "new_grpo": {
+      "ifeval": {
+        "file": "/Users/ziyang/Desktop/cps375-575-mini-project/outputs/grpo_formal_step1250_20261206/eval_logs/grpo_results/2026-12-06T23-21-00+00-00_task_hCPJTggtgi8uurp596fda8.eval",
+        "sha256": "d6f9531431b3fe106b9a7f6b80c8ed819b2c19a8f584f307439b8aa2f6fd2ac0",
+        "status": "success",
+        "samples": 541,
+        "epochs": [
+          1
+        ],
+        "sample_errors": 0,
+        "missing_scores": 0,
+        "metrics_recomputed": {
+          "prompt_strict_acc": 0.7689463955637708,
+          "prompt_strict_stderr": 0.01813875717052342,
+          "inst_strict_acc": 0.8369304556354916,
+          "inst_strict_stderr": 0.01281384586513993,
+          "prompt_loose_acc": 0.7911275415896488,
+          "prompt_loose_stderr": 0.017493107347793305,
+          "inst_loose_acc": 0.8537170263788969,
+          "inst_loose_stderr": 0.012363331520861354,
+          "final_acc": 0.812680354791952,
+          "final_stderr": 0.017475270592121485
+        },
+        "task_version": "1.0.1",
+        "input_tokens": 27929,
+        "output_tokens": 159712,
+        "scorer_diagnostics": {
+          "strict_greater_than_loose_ids": [
+            "1122"
+          ],
+          "letter_frequency_constraints": 33,
+          "nonalphabetic_or_invalid_letter_constraints": 2,
+          "nonalphabetic_or_invalid_letter_sample_ids": [
+            "1122",
+            "1129"
+          ],
+          "strict_greater_than_loose_count": 1,
+          "invalid_letter_sample_count": 2
+        },
+        "model_input_membership_sha256": "aeaca9680cb648f4f98bba5eae161c98ba05aa11d3d56699d2fbcb052ab9116c",
+        "target_membership_sha256": "03b46e14b36fb20b5798349dfd44074ca3d13bb1ba966f8e11e50ffcf86842ac"
+      },
+      "math500": {
+        "file": "/Users/ziyang/Desktop/cps375-575-mini-project/outputs/grpo_formal_step1250_20261206/eval_logs/grpo_results/2026-12-06T23-21-30+00-00_math_j9bcsbZacojRo4Zm6YqSyE.eval",
+        "sha256": "58a39ee20eaf8a403f72b06c493db744f56bd67cf609d6b41368aae2230d293f",
+        "status": "success",
+        "samples": 500,
+        "epochs": [
+          1
+        ],
+        "sample_errors": 0,
+        "missing_scores": 0,
+        "metrics_recomputed": {
+          "accuracy": 0.792,
+          "stderr": 0.018169542221229913
+        },
+        "task_version": "1.0.1",
+        "input_tokens": 86152,
+        "output_tokens": 326434,
+        "model_input_membership_sha256": "daac8999db9fc11c872957b54d3f5c21817375dbd3ae0f1c0437c699d8503d99",
+        "target_membership_sha256": "dc2b1f3c44981eea687ed3a887829130653a14422097a2fbf34956e751397dbc"
+      },
+      "mbpp": {
+        "file": "/Users/ziyang/Desktop/cps375-575-mini-project/outputs/grpo_formal_step1250_20261206/eval_logs/grpo_results/2026-12-06T23-22-06+00-00_mbpp_Wy9U87UPMZ96n4BThsFgvX.eval",
+        "sha256": "e774896942b513e74f6bef25391bf7037e1964e98f930b38caf5c38a48ef60b3",
+        "status": "success",
+        "samples": 257,
+        "epochs": [
+          1
+        ],
+        "sample_errors": 0,
+        "missing_scores": 0,
+        "metrics_recomputed": {
+          "accuracy": 0.7626459143968871,
+          "stderr": 0.026591316989954546
+        },
+        "task_version": "1.0.1",
+        "input_tokens": 204078,
+        "output_tokens": 11598,
+        "model_input_membership_sha256": "1607ad0401753b692a4a3b73cdf2654e3105f7d283afb9e87444208703c2c60a",
+        "target_membership_sha256": "431a3e5ccbae1a1d2624a7c117d3c732b9fb09e62d912950beffec08c4fca9d6"
+      }
+    }
+  },
+  "same_benchmark_ids_user_system_inputs_and_targets": true,
+  "all_exported_accuracies_and_standard_errors_independently_recomputed": true,
+  "source_snapshot_files_checked": {
+    "source_hashes.json": 14,
+    "evaluation_source_hashes.json": 10
+  },
+  "prepared_data_counts": {
+    "train": 7970,
+    "dev": 400
+  },
+  "source_train_splits_only": true,
+  "selection": {
+    "checkpoint": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/sampler_weights/grpo1250_formal_20261206_step_150",
+    "iteration": 150,
+    "optimizer_steps": 300,
+    "criterion": "earliest maximum macro among guarded checkpoints; otherwise maximum macro",
+    "regression_guard_used": true,
+    "development_evaluations": 9,
+    "baseline_macro": 0.6175,
+    "selected_macro": 0.685
+  },
+  "training": {
+    "completed_batches": 150,
+    "iteration_range": [
+      1,
+      150
+    ],
+    "optimizer_steps": 300,
+    "groups": 2400,
+    "completions": 19200,
+    "mixed_groups": 1010,
+    "unique_used_prompts": {
+      "gsm": 490,
+      "if": 1066,
+      "math": 497
+    },
+    "train_prompt_count": 7970,
+    "dev_prompt_count": 400,
+    "train_dev_prompt_overlap": 0
+  },
+  "protected_baseline": {
+    "samples": 257,
+    "correct": 202,
+    "all_individual_flags_match": true,
+    "helper_sha256": "896374a9f29c95b431b24439483fab904a7c138ee7e297397ccda8a71eef6749",
+    "generated_code_reexecuted_by_this_verifier": false
+  },
+  "cost": {
+    "estimated_usd": 21.739871754,
+    "training_estimated_usd": 21.242744646000002,
+    "evaluation_estimated_usd": 0.49712710800000004,
+    "approved_cap_usd": 50,
+    "pending_reservations": 0,
+    "ambiguous_calls_charged_at_bounds": 16,
+    "evaluation_sampling_requests": 1298,
+    "new_evaluation_token_estimate_range_usd": [
+      0.42076894800000003,
+      0.49712710800000004
+    ]
+  },
+  "ifeval_scoring_limitations": {
+    "description": "The pinned course checker replaces nonalphabetic/invalid letters with random ASCII letters and rebuilds constraints separately for strict/loose passes. Saved counts need not be monotonic; all saved scores are preserved.",
+    "sft": {
+      "strict_greater_than_loose_ids": [
+        "1129"
+      ],
+      "letter_frequency_constraints": 33,
+      "nonalphabetic_or_invalid_letter_constraints": 2,
+      "nonalphabetic_or_invalid_letter_sample_ids": [
+        "1122",
+        "1129"
+      ],
+      "strict_greater_than_loose_count": 1,
+      "invalid_letter_sample_count": 2
+    },
+    "grpo": {
+      "strict_greater_than_loose_ids": [
+        "1122"
+      ],
+      "letter_frequency_constraints": 33,
+      "nonalphabetic_or_invalid_letter_constraints": 2,
+      "nonalphabetic_or_invalid_letter_sample_ids": [
+        "1122",
+        "1129"
+      ],
+      "strict_greater_than_loose_count": 1,
+      "invalid_letter_sample_count": 2
+    }
+  },
+  "limits": [
+    "Saved correctness flags are audited against exports; mathematical/IF rewards and generated code are not executed again.",
+    "Token-price ledger is a conservative estimate, not a provider invoice.",
+    "IFEval includes existing checker random-fallback behavior; its point differences also reflect scorer variability.",
+    "Development is held out from this run's optimization data, not guaranteed unseen by the parent SFT."
+  ]
+}

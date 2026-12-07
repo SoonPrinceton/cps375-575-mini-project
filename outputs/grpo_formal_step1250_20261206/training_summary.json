@@ -1,0 +1,5327 @@
+{
+  "source_checkpoint": "tinker://c13ae19c-4793-58d4-95b2-53c855738211:train:0/weights/balanced_20k_step_1250",
+  "baseline_development": {
+    "label": "sft_step1250",
+    "macro_accuracy": 0.6175,
+    "domains": {
+      "if": {
+        "correct": 89,
+        "count": 200,
+        "accuracy": 0.445
+      },
+      "math": {
+        "correct": 158,
+        "count": 200,
+        "accuracy": 0.79
+      }
+    },
+    "estimated_usd": 1.155221334
+  },
+  "iterations": 150,
+  "optimizer_steps": 300,
+  "mixed_groups": 1010,
+  "total_groups": 2400,
+  "stop_reason": "requested_iterations_completed",
+  "best_trained_checkpoint": {
+    "iteration": 150,
+    "optimizer_steps": 300,
+    "training_state_path": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/weights/grpo1250_formal_20261206_step_150",
+    "checkpoint_path": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/sampler_weights/grpo1250_formal_20261206_step_150",
+    "base_model": "Qwen/Qwen3.5-9B-Base",
+    "renderer_name": "role_colon",
+    "development": {
+      "label": "step_150",
+      "macro_accuracy": 0.685,
+      "domains": {
+        "if": {
+          "correct": 116,
+          "count": 200,
+          "accuracy": 0.58
+        },
+        "math": {
+          "correct": 158,
+          "count": 200,
+          "accuracy": 0.79
+        }
+      },
+      "estimated_usd": 21.242744646000002
+    },
+    "regression_guard_passed": true,
+    "published": false
+  },
+  "best_macro_checkpoint": {
+    "iteration": 150,
+    "optimizer_steps": 300,
+    "training_state_path": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/weights/grpo1250_formal_20261206_step_150",
+    "checkpoint_path": "tinker://47882338-9c90-5096-82a3-f29c60c19ca2:train:0/sampler_weights/grpo1250_formal_20261206_step_150",
+    "base_model": "Qwen/Qwen3.5-9B-Base",
+    "renderer_name": "role_colon",
+    "development": {
+      "label": "step_150",
+      "macro_accuracy": 0.685,
+      "domains": {
+        "if": {
+          "correct": 116,
+          "count": 200,
+          "accuracy": 0.58
+        },
+        "math": {
+          "correct": 158,
+          "count": 200,
+          "accuracy": 0.79
+        }
+      },
+      "estimated_usd": 21.242744646000002
+    },
+    "regression_guard_passed": true,
+    "published": false
+  },
+  "selection_regression_guard_used": true,
+  "budget": {
+    "schema_version": 1,
+    "training_cap_usd": 38.0,
+    "total_cap_usd": 50.0,
+    "prices": {
+      "prefill_usd_per_million": 0.3,
+      "cached_prefill_usd_per_million": 0.06,
+      "sample_usd_per_million": 0.807,
+      "train_usd_per_million": 1.463
+    },
+    "estimated_usd": 21.242744646000002,
+    "training_estimated_usd": 21.242744646000002,
+    "evaluation_estimated_usd": 0.0,
+    "settled_estimated_usd": 21.242744646000002,
+    "pending_reserved_usd": 0.0,
+    "settled_by_phase_usd": {
+      "training": 21.242744646000023,
+      "evaluation": 0.0
+    },
+    "pending_by_phase_usd": {
+      "training": 0.0,
+      "evaluation": 0.0
+    },
+    "usage": {
+      "sampled": 8219486,
+      "prefill_cached": 0,
+      "prefill_uncached": 8293656,
+      "trained": 8285388
+    },
+    "settled_usage": {
+      "sampled": 8219486,
+      "prefill_cached": 0,
+      "prefill_uncached": 8293656,
+      "trained": 8285388
+    },
+    "pending_usage": {
+      "sampled": 0,
+      "prefill_cached": 0,
+      "prefill_uncached": 0,
+      "trained": 0
+    },
+    "training_usage": {
+      "sampled": 8219486,
+      "prefill_cached": 0,
+      "prefill_uncached": 8293656,
+      "trained": 8285388
+    },
+    "evaluation_usage": {
+      "sampled": 0,
+      "prefill_cached": 0,
+      "prefill_uncached": 0,
+      "trained": 0
+    },
+    "pending_count": 0,
+    "reservation_count": 31868,
+    "settled_count": 31868,
+    "archived_settled_count": 31596,
+    "archived_settled_usage": {
+      "training": {
+        "sampled": 7801897,
+        "prefill_cached": 0,
+        "prefill_uncached": 8224724,
+        "trained": 8285388
+      },
+      "evaluation": {
+        "sampled": 0,
+        "prefill_cached": 0,
+        "prefill_uncached": 0,
+        "trained": 0
+      }
+    },
+    "pending": {},
+    "reservations": {
+      "r000000673": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 1304,
+          "trained": 0
+        },
+        "reserved_usd": 0.007002144,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 1304,
+          "trained": 0
+        },
+        "charged_usd": 0.007002144
+      },
+      "r000000674": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 2520,
+          "trained": 0
+        },
+        "reserved_usd": 0.027199776000000002,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 2520,
+          "trained": 0
+        },
+        "charged_usd": 0.027199776000000002
+      },
+      "r000000675": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 7024,
+          "trained": 0
+        },
+        "reserved_usd": 0.008718144,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 7024,
+          "trained": 0
+        },
+        "charged_usd": 0.008718144
+      },
+      "r000000676": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 3240,
+          "trained": 0
+        },
+        "reserved_usd": 0.007582944,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 3240,
+          "trained": 0
+        },
+        "charged_usd": 0.007582944
+      },
+      "r000000677": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 584,
+          "trained": 0
+        },
+        "reserved_usd": 0.026618976000000003,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 584,
+          "trained": 0
+        },
+        "charged_usd": 0.026618976000000003
+      },
+      "r000000678": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 1152,
+          "trained": 0
+        },
+        "reserved_usd": 0.006956544000000001,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 1152,
+          "trained": 0
+        },
+        "charged_usd": 0.006956544000000001
+      },
+      "r000000679": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 952,
+          "trained": 0
+        },
+        "reserved_usd": 0.026729376,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 952,
+          "trained": 0
+        },
+        "charged_usd": 0.026729376
+      },
+      "r000000680": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 320,
+          "trained": 0
+        },
+        "reserved_usd": 0.006706944,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 320,
+          "trained": 0
+        },
+        "charged_usd": 0.006706944
+      },
+      "r000000681": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 752,
+          "trained": 0
+        },
+        "reserved_usd": 0.026669376,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 752,
+          "trained": 0
+        },
+        "charged_usd": 0.026669376
+      },
+      "r000000682": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 2960,
+          "trained": 0
+        },
+        "reserved_usd": 0.0074989440000000004,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 2960,
+          "trained": 0
+        },
+        "charged_usd": 0.0074989440000000004
+      },
+      "r000000683": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 640,
+          "trained": 0
+        },
+        "reserved_usd": 0.026635776000000003,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 640,
+          "trained": 0
+        },
+        "charged_usd": 0.026635776000000003
+      },
+      "r000000684": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 424,
+          "trained": 0
+        },
+        "reserved_usd": 0.006738144000000001,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 424,
+          "trained": 0
+        },
+        "charged_usd": 0.006738144000000001
+      },
+      "r000000685": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 672,
+          "trained": 0
+        },
+        "reserved_usd": 0.026645376000000002,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 672,
+          "trained": 0
+        },
+        "charged_usd": 0.026645376000000002
+      },
+      "r000000686": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 1472,
+          "trained": 0
+        },
+        "reserved_usd": 0.007052544000000001,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 8192,
+          "prefill_cached": 0,
+          "prefill_uncached": 1472,
+          "trained": 0
+        },
+        "charged_usd": 0.007052544000000001
+      },
+      "r000000687": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 840,
+          "trained": 0
+        },
+        "reserved_usd": 0.026695776,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 840,
+          "trained": 0
+        },
+        "charged_usd": 0.026695776
+      },
+      "r000000688": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 608,
+          "trained": 0
+        },
+        "reserved_usd": 0.026626176,
+        "actual_known": false,
+        "charged_usage": {
+          "sampled": 32768,
+          "prefill_cached": 0,
+          "prefill_uncached": 608,
+          "trained": 0
+        },
+        "charged_usd": 0.026626176
+      },
+      "r000031613": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "reserved_usd": 0.000847968,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 161,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "charged_usd": 0.00015152700000000001
+      },
+      "r000031614": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "reserved_usd": 0.003329172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1275,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "charged_usd": 0.001052625
+      },
+      "r000031615": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 80,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033294720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 115,
+          "prefill_cached": 0,
+          "prefill_uncached": 80,
+          "trained": 0
+        },
+        "charged_usd": 0.000116805
+      },
+      "r000031616": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 119,
+          "trained": 0
+        },
+        "reserved_usd": 0.003341172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 312,
+          "prefill_cached": 0,
+          "prefill_uncached": 119,
+          "trained": 0
+        },
+        "charged_usd": 0.000287484
+      },
+      "r000031617": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 58,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008437680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 100,
+          "prefill_cached": 0,
+          "prefill_uncached": 58,
+          "trained": 0
+        },
+        "charged_usd": 9.81e-05
+      },
+      "r000031618": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 259,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009040680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 259,
+          "trained": 0
+        },
+        "charged_usd": 0.0009040680000000001
+      },
+      "r000031619": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "reserved_usd": 0.000839868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 393,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "charged_usd": 0.000330651
+      },
+      "r000031620": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "reserved_usd": 0.003336972,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 163,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "charged_usd": 0.000163041
+      },
+      "r000031621": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 87,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008524680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 87,
+          "trained": 0
+        },
+        "charged_usd": 0.0008524680000000001
+      },
+      "r000031622": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 541,
+          "trained": 0
+        },
+        "reserved_usd": 0.000988668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 654,
+          "prefill_cached": 0,
+          "prefill_uncached": 541,
+          "trained": 0
+        },
+        "charged_usd": 0.000690078
+      },
+      "r000031623": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 138,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033468720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 833,
+          "prefill_cached": 0,
+          "prefill_uncached": 138,
+          "trained": 0
+        },
+        "charged_usd": 0.0007136309999999999
+      },
+      "r000031624": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 130,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033444720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 173,
+          "prefill_cached": 0,
+          "prefill_uncached": 130,
+          "trained": 0
+        },
+        "charged_usd": 0.00017861100000000001
+      },
+      "r000031625": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033330720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 496,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "charged_usd": 0.0004278720000000001
+      },
+      "r000031626": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "reserved_usd": 0.003328572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 417,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "charged_usd": 0.00035961900000000004
+      },
+      "r000031627": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 37,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008374680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 860,
+          "prefill_cached": 0,
+          "prefill_uncached": 37,
+          "trained": 0
+        },
+        "charged_usd": 0.0007051200000000002
+      },
+      "r000031628": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 65,
+          "trained": 0
+        },
+        "reserved_usd": 0.000845868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 165,
+          "prefill_cached": 0,
+          "prefill_uncached": 65,
+          "trained": 0
+        },
+        "charged_usd": 0.000152655
+      },
+      "r000031629": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "reserved_usd": 0.003328272,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 585,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "charged_usd": 0.0004948950000000001
+      },
+      "r000031630": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 98,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033348720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 199,
+          "prefill_cached": 0,
+          "prefill_uncached": 98,
+          "trained": 0
+        },
+        "charged_usd": 0.00018999300000000004
+      },
+      "r000031631": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 1409,
+          "trained": 0
+        },
+        "reserved_usd": 0.0012490679999999999,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 112,
+          "prefill_cached": 0,
+          "prefill_uncached": 1409,
+          "trained": 0
+        },
+        "charged_usd": 0.0005130839999999999
+      },
+      "r000031632": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033330720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 290,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "charged_usd": 0.00026163
+      },
+      "r000031633": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 102,
+          "trained": 0
+        },
+        "reserved_usd": 0.000856968,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 433,
+          "prefill_cached": 0,
+          "prefill_uncached": 102,
+          "trained": 0
+        },
+        "charged_usd": 0.0003800310000000001
+      },
+      "r000031634": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 288,
+          "trained": 0
+        },
+        "reserved_usd": 0.000912768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 248,
+          "prefill_cached": 0,
+          "prefill_uncached": 288,
+          "trained": 0
+        },
+        "charged_usd": 0.000286536
+      },
+      "r000031635": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "reserved_usd": 0.003326472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 150,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "charged_usd": 0.00014205
+      },
+      "r000031636": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 50,
+          "trained": 0
+        },
+        "reserved_usd": 0.000841368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 311,
+          "prefill_cached": 0,
+          "prefill_uncached": 50,
+          "trained": 0
+        },
+        "charged_usd": 0.000265977
+      },
+      "r000031637": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 122,
+          "trained": 0
+        },
+        "reserved_usd": 0.003342072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 174,
+          "prefill_cached": 0,
+          "prefill_uncached": 122,
+          "trained": 0
+        },
+        "charged_usd": 0.000177018
+      },
+      "r000031638": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 95,
+          "trained": 0
+        },
+        "reserved_usd": 0.003333972,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1348,
+          "prefill_cached": 0,
+          "prefill_uncached": 95,
+          "trained": 0
+        },
+        "charged_usd": 0.001116336
+      },
+      "r000031639": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "reserved_usd": 0.003329172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 243,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "charged_usd": 0.000219801
+      },
+      "r000031640": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033279720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 198,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "charged_usd": 0.000182286
+      },
+      "r000031641": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "reserved_usd": 0.003328272,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 355,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "charged_usd": 0.000309285
+      },
+      "r000031642": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 170,
+          "trained": 0
+        },
+        "reserved_usd": 0.003356472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 360,
+          "prefill_cached": 0,
+          "prefill_uncached": 170,
+          "trained": 0
+        },
+        "charged_usd": 0.00034152000000000005
+      },
+      "r000031643": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033300720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 185,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "charged_usd": 0.000173895
+      },
+      "r000031644": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 96,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033342720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 155,
+          "prefill_cached": 0,
+          "prefill_uncached": 96,
+          "trained": 0
+        },
+        "charged_usd": 0.00015388499999999998
+      },
+      "r000031645": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033189720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 183,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "charged_usd": 0.00016118100000000001
+      },
+      "r000031646": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 117,
+          "trained": 0
+        },
+        "reserved_usd": 0.003340572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 154,
+          "prefill_cached": 0,
+          "prefill_uncached": 117,
+          "trained": 0
+        },
+        "charged_usd": 0.000159378
+      },
+      "r000031647": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 95,
+          "trained": 0
+        },
+        "reserved_usd": 0.003333972,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 150,
+          "prefill_cached": 0,
+          "prefill_uncached": 95,
+          "trained": 0
+        },
+        "charged_usd": 0.00014955
+      },
+      "r000031648": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 60,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008443680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 161,
+          "prefill_cached": 0,
+          "prefill_uncached": 60,
+          "trained": 0
+        },
+        "charged_usd": 0.000147927
+      },
+      "r000031649": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 113,
+          "trained": 0
+        },
+        "reserved_usd": 0.003339372,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 113,
+          "trained": 0
+        },
+        "charged_usd": 0.003339372
+      },
+      "r000031650": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 22,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008329680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 142,
+          "prefill_cached": 0,
+          "prefill_uncached": 22,
+          "trained": 0
+        },
+        "charged_usd": 0.000121194
+      },
+      "r000031651": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 1079,
+          "trained": 0
+        },
+        "reserved_usd": 0.001150068,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 16,
+          "prefill_cached": 0,
+          "prefill_uncached": 1079,
+          "trained": 0
+        },
+        "charged_usd": 0.00033661199999999997
+      },
+      "r000031652": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 27,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008344680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 27,
+          "trained": 0
+        },
+        "charged_usd": 0.0008344680000000001
+      },
+      "r000031653": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 111,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033387720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 335,
+          "prefill_cached": 0,
+          "prefill_uncached": 111,
+          "trained": 0
+        },
+        "charged_usd": 0.00030364500000000007
+      },
+      "r000031654": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 47,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033195720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 277,
+          "prefill_cached": 0,
+          "prefill_uncached": 47,
+          "trained": 0
+        },
+        "charged_usd": 0.00023763900000000002
+      },
+      "r000031655": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 100,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033354720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 262,
+          "prefill_cached": 0,
+          "prefill_uncached": 100,
+          "trained": 0
+        },
+        "charged_usd": 0.00024143400000000003
+      },
+      "r000031656": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 466,
+          "trained": 0
+        },
+        "reserved_usd": 0.000966168,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 30,
+          "prefill_cached": 0,
+          "prefill_uncached": 466,
+          "trained": 0
+        },
+        "charged_usd": 0.00016401
+      },
+      "r000031657": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033297720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 101,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "charged_usd": 0.000105807
+      },
+      "r000031658": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 203,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033663720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 203,
+          "trained": 0
+        },
+        "charged_usd": 0.0033663720000000003
+      },
+      "r000031659": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 56,
+          "trained": 0
+        },
+        "reserved_usd": 0.000843168,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 950,
+          "prefill_cached": 0,
+          "prefill_uncached": 56,
+          "trained": 0
+        },
+        "charged_usd": 0.0007834500000000001
+      },
+      "r000031660": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 425,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009538680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 6,
+          "prefill_cached": 0,
+          "prefill_uncached": 425,
+          "trained": 0
+        },
+        "charged_usd": 0.000132342
+      },
+      "r000031661": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 324,
+          "trained": 0
+        },
+        "reserved_usd": 0.000923568,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 62,
+          "prefill_cached": 0,
+          "prefill_uncached": 324,
+          "trained": 0
+        },
+        "charged_usd": 0.00014723400000000002
+      },
+      "r000031662": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 115,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008608680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 651,
+          "prefill_cached": 0,
+          "prefill_uncached": 115,
+          "trained": 0
+        },
+        "charged_usd": 0.0005598570000000001
+      },
+      "r000031663": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 260,
+          "trained": 0
+        },
+        "reserved_usd": 0.000904368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 260,
+          "trained": 0
+        },
+        "charged_usd": 0.000904368
+      },
+      "r000031664": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 74,
+          "trained": 0
+        },
+        "reserved_usd": 0.003327672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 93,
+          "prefill_cached": 0,
+          "prefill_uncached": 74,
+          "trained": 0
+        },
+        "charged_usd": 9.725100000000001e-05
+      },
+      "r000031665": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 142,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008689680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 38,
+          "prefill_cached": 0,
+          "prefill_uncached": 142,
+          "trained": 0
+        },
+        "charged_usd": 7.3266e-05
+      },
+      "r000031666": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 256,
+          "trained": 0
+        },
+        "reserved_usd": 0.000903168,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 10,
+          "prefill_cached": 0,
+          "prefill_uncached": 256,
+          "trained": 0
+        },
+        "charged_usd": 8.487e-05
+      },
+      "r000031667": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033306720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 149,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "charged_usd": 0.000145443
+      },
+      "r000031668": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 68,
+          "trained": 0
+        },
+        "reserved_usd": 0.003325872,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 102,
+          "prefill_cached": 0,
+          "prefill_uncached": 68,
+          "trained": 0
+        },
+        "charged_usd": 0.00010271399999999999
+      },
+      "r000031669": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 101,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033357720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 304,
+          "prefill_cached": 0,
+          "prefill_uncached": 101,
+          "trained": 0
+        },
+        "charged_usd": 0.000275628
+      },
+      "r000031670": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 140,
+          "trained": 0
+        },
+        "reserved_usd": 0.003347472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 319,
+          "prefill_cached": 0,
+          "prefill_uncached": 140,
+          "trained": 0
+        },
+        "charged_usd": 0.000299433
+      },
+      "r000031671": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 232,
+          "trained": 0
+        },
+        "reserved_usd": 0.000895968,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 69,
+          "prefill_cached": 0,
+          "prefill_uncached": 232,
+          "trained": 0
+        },
+        "charged_usd": 0.000125283
+      },
+      "r000031672": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 262,
+          "trained": 0
+        },
+        "reserved_usd": 0.000904968,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 29,
+          "prefill_cached": 0,
+          "prefill_uncached": 262,
+          "trained": 0
+        },
+        "charged_usd": 0.000102003
+      },
+      "r000031673": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 696,
+          "trained": 0
+        },
+        "reserved_usd": 0.0010351680000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 55,
+          "prefill_cached": 0,
+          "prefill_uncached": 696,
+          "trained": 0
+        },
+        "charged_usd": 0.000253185
+      },
+      "r000031674": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 148,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008707680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 148,
+          "trained": 0
+        },
+        "charged_usd": 0.0008707680000000001
+      },
+      "r000031675": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 325,
+          "trained": 0
+        },
+        "reserved_usd": 0.000923868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 429,
+          "prefill_cached": 0,
+          "prefill_uncached": 325,
+          "trained": 0
+        },
+        "charged_usd": 0.00044370300000000004
+      },
+      "r000031676": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 394,
+          "trained": 0
+        },
+        "reserved_usd": 0.003423672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 633,
+          "prefill_cached": 0,
+          "prefill_uncached": 394,
+          "trained": 0
+        },
+        "charged_usd": 0.000629031
+      },
+      "r000031677": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "reserved_usd": 0.003329172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 969,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "charged_usd": 0.0008056830000000001
+      },
+      "r000031678": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 63,
+          "trained": 0
+        },
+        "reserved_usd": 0.000845268,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 70,
+          "prefill_cached": 0,
+          "prefill_uncached": 63,
+          "trained": 0
+        },
+        "charged_usd": 7.539e-05
+      },
+      "r000031679": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 78,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033288720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1116,
+          "prefill_cached": 0,
+          "prefill_uncached": 78,
+          "trained": 0
+        },
+        "charged_usd": 0.0009240120000000001
+      },
+      "r000031680": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 169,
+          "trained": 0
+        },
+        "reserved_usd": 0.000877068,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 169,
+          "trained": 0
+        },
+        "charged_usd": 0.000877068
+      },
+      "r000031681": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "reserved_usd": 0.003327072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 99,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "charged_usd": 0.000101493
+      },
+      "r000031682": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 40,
+          "trained": 0
+        },
+        "reserved_usd": 0.000838368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 40,
+          "trained": 0
+        },
+        "charged_usd": 0.000838368
+      },
+      "r000031683": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "reserved_usd": 0.000850668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 217,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "charged_usd": 0.00019941900000000002
+      },
+      "r000031684": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 237,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008974680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 8,
+          "prefill_cached": 0,
+          "prefill_uncached": 237,
+          "trained": 0
+        },
+        "charged_usd": 7.7556e-05
+      },
+      "r000031685": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "reserved_usd": 0.003329172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 186,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "charged_usd": 0.000173802
+      },
+      "r000031686": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 175,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008788680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 393,
+          "prefill_cached": 0,
+          "prefill_uncached": 175,
+          "trained": 0
+        },
+        "charged_usd": 0.00036965100000000003
+      },
+      "r000031687": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 121,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033417720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 905,
+          "prefill_cached": 0,
+          "prefill_uncached": 121,
+          "trained": 0
+        },
+        "charged_usd": 0.000766635
+      },
+      "r000031688": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 108,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033378720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 205,
+          "prefill_cached": 0,
+          "prefill_uncached": 108,
+          "trained": 0
+        },
+        "charged_usd": 0.00019783500000000002
+      },
+      "r000031689": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 93,
+          "trained": 0
+        },
+        "reserved_usd": 0.000854268,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 58,
+          "prefill_cached": 0,
+          "prefill_uncached": 93,
+          "trained": 0
+        },
+        "charged_usd": 7.4706e-05
+      },
+      "r000031690": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 115,
+          "trained": 0
+        },
+        "reserved_usd": 0.003339972,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 97,
+          "prefill_cached": 0,
+          "prefill_uncached": 115,
+          "trained": 0
+        },
+        "charged_usd": 0.00011277900000000001
+      },
+      "r000031691": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008539680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "charged_usd": 0.0008539680000000001
+      },
+      "r000031692": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033297720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 770,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "charged_usd": 0.00064569
+      },
+      "r000031693": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "reserved_usd": 0.003328572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 179,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "charged_usd": 0.000167553
+      },
+      "r000031694": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 78,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033288720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 727,
+          "prefill_cached": 0,
+          "prefill_uncached": 78,
+          "trained": 0
+        },
+        "charged_usd": 0.0006100890000000001
+      },
+      "r000031695": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 282,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009109680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 80,
+          "prefill_cached": 0,
+          "prefill_uncached": 282,
+          "trained": 0
+        },
+        "charged_usd": 0.00014916
+      },
+      "r000031696": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 106,
+          "trained": 0
+        },
+        "reserved_usd": 0.000858168,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 106,
+          "trained": 0
+        },
+        "charged_usd": 0.000858168
+      },
+      "r000031697": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 49,
+          "trained": 0
+        },
+        "reserved_usd": 0.000841068,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 138,
+          "prefill_cached": 0,
+          "prefill_uncached": 49,
+          "trained": 0
+        },
+        "charged_usd": 0.000126066
+      },
+      "r000031698": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 67,
+          "trained": 0
+        },
+        "reserved_usd": 0.003325572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 79,
+          "prefill_cached": 0,
+          "prefill_uncached": 67,
+          "trained": 0
+        },
+        "charged_usd": 8.385300000000001e-05
+      },
+      "r000031699": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 129,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008650680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 34,
+          "prefill_cached": 0,
+          "prefill_uncached": 129,
+          "trained": 0
+        },
+        "charged_usd": 6.613800000000001e-05
+      },
+      "r000031700": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 63,
+          "trained": 0
+        },
+        "reserved_usd": 0.000845268,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 69,
+          "prefill_cached": 0,
+          "prefill_uncached": 63,
+          "trained": 0
+        },
+        "charged_usd": 7.4583e-05
+      },
+      "r000031701": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 39,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008380680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 469,
+          "prefill_cached": 0,
+          "prefill_uncached": 39,
+          "trained": 0
+        },
+        "charged_usd": 0.000390183
+      },
+      "r000031702": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 221,
+          "trained": 0
+        },
+        "reserved_usd": 0.000892668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 55,
+          "prefill_cached": 0,
+          "prefill_uncached": 221,
+          "trained": 0
+        },
+        "charged_usd": 0.000110685
+      },
+      "r000031703": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 902,
+          "trained": 0
+        },
+        "reserved_usd": 0.001096968,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 49,
+          "prefill_cached": 0,
+          "prefill_uncached": 902,
+          "trained": 0
+        },
+        "charged_usd": 0.000310143
+      },
+      "r000031704": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008509680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 359,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "charged_usd": 0.00031431300000000004
+      },
+      "r000031705": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 252,
+          "trained": 0
+        },
+        "reserved_usd": 0.003381072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 371,
+          "prefill_cached": 0,
+          "prefill_uncached": 252,
+          "trained": 0
+        },
+        "charged_usd": 0.00037499699999999996
+      },
+      "r000031706": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 73,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033273720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 251,
+          "prefill_cached": 0,
+          "prefill_uncached": 73,
+          "trained": 0
+        },
+        "charged_usd": 0.000224457
+      },
+      "r000031707": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033306720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 219,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "charged_usd": 0.000201933
+      },
+      "r000031708": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 86,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033312720000000006,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 144,
+          "prefill_cached": 0,
+          "prefill_uncached": 86,
+          "trained": 0
+        },
+        "charged_usd": 0.000142008
+      },
+      "r000031709": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 532,
+          "trained": 0
+        },
+        "reserved_usd": 0.000985968,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 127,
+          "prefill_cached": 0,
+          "prefill_uncached": 532,
+          "trained": 0
+        },
+        "charged_usd": 0.000262089
+      },
+      "r000031710": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 159,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008740680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 6,
+          "prefill_cached": 0,
+          "prefill_uncached": 159,
+          "trained": 0
+        },
+        "charged_usd": 5.254199999999999e-05
+      },
+      "r000031711": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 66,
+          "trained": 0
+        },
+        "reserved_usd": 0.003325272,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 136,
+          "prefill_cached": 0,
+          "prefill_uncached": 66,
+          "trained": 0
+        },
+        "charged_usd": 0.000129552
+      },
+      "r000031712": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 104,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008575680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 92,
+          "prefill_cached": 0,
+          "prefill_uncached": 104,
+          "trained": 0
+        },
+        "charged_usd": 0.000105444
+      },
+      "r000031713": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "reserved_usd": 0.003326472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 111,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "charged_usd": 0.00011057700000000001
+      },
+      "r000031714": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 185,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008818680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 21,
+          "prefill_cached": 0,
+          "prefill_uncached": 185,
+          "trained": 0
+        },
+        "charged_usd": 7.2447e-05
+      },
+      "r000031715": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 154,
+          "trained": 0
+        },
+        "reserved_usd": 0.003351672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 208,
+          "prefill_cached": 0,
+          "prefill_uncached": 154,
+          "trained": 0
+        },
+        "charged_usd": 0.000214056
+      },
+      "r000031716": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 88,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033318720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 795,
+          "prefill_cached": 0,
+          "prefill_uncached": 88,
+          "trained": 0
+        },
+        "charged_usd": 0.0006679650000000001
+      },
+      "r000031717": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 66,
+          "trained": 0
+        },
+        "reserved_usd": 0.003325272,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 217,
+          "prefill_cached": 0,
+          "prefill_uncached": 66,
+          "trained": 0
+        },
+        "charged_usd": 0.00019491900000000002
+      },
+      "r000031718": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 80,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033294720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 184,
+          "prefill_cached": 0,
+          "prefill_uncached": 80,
+          "trained": 0
+        },
+        "charged_usd": 0.000172488
+      },
+      "r000031719": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 64,
+          "trained": 0
+        },
+        "reserved_usd": 0.003324672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 239,
+          "prefill_cached": 0,
+          "prefill_uncached": 64,
+          "trained": 0
+        },
+        "charged_usd": 0.00021207300000000001
+      },
+      "r000031720": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "reserved_usd": 0.000848868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 98,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "charged_usd": 0.000101586
+      },
+      "r000031721": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 102,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033360720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 213,
+          "prefill_cached": 0,
+          "prefill_uncached": 102,
+          "trained": 0
+        },
+        "charged_usd": 0.000202491
+      },
+      "r000031722": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 64,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008455680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 32,
+          "prefill_cached": 0,
+          "prefill_uncached": 64,
+          "trained": 0
+        },
+        "charged_usd": 4.5024e-05
+      },
+      "r000031723": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 49,
+          "trained": 0
+        },
+        "reserved_usd": 0.000841068,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 94,
+          "prefill_cached": 0,
+          "prefill_uncached": 49,
+          "trained": 0
+        },
+        "charged_usd": 9.055800000000001e-05
+      },
+      "r000031724": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 40,
+          "trained": 0
+        },
+        "reserved_usd": 0.000838368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 249,
+          "prefill_cached": 0,
+          "prefill_uncached": 40,
+          "trained": 0
+        },
+        "charged_usd": 0.00021294300000000002
+      },
+      "r000031725": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 417,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009514680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 36,
+          "prefill_cached": 0,
+          "prefill_uncached": 417,
+          "trained": 0
+        },
+        "charged_usd": 0.00015415199999999998
+      },
+      "r000031726": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 25,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008338680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 101,
+          "prefill_cached": 0,
+          "prefill_uncached": 25,
+          "trained": 0
+        },
+        "charged_usd": 8.900700000000001e-05
+      },
+      "r000031727": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033297720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 125,
+          "prefill_cached": 0,
+          "prefill_uncached": 81,
+          "trained": 0
+        },
+        "charged_usd": 0.000125175
+      },
+      "r000031728": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 918,
+          "trained": 0
+        },
+        "reserved_usd": 0.001101768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 34,
+          "prefill_cached": 0,
+          "prefill_uncached": 918,
+          "trained": 0
+        },
+        "charged_usd": 0.000302838
+      },
+      "r000031729": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "reserved_usd": 0.003329172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 724,
+          "prefill_cached": 0,
+          "prefill_uncached": 79,
+          "trained": 0
+        },
+        "charged_usd": 0.0006079680000000001
+      },
+      "r000031730": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 39,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008380680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 39,
+          "trained": 0
+        },
+        "charged_usd": 0.0008380680000000001
+      },
+      "r000031731": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 26,
+          "trained": 0
+        },
+        "reserved_usd": 0.000834168,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 175,
+          "prefill_cached": 0,
+          "prefill_uncached": 26,
+          "trained": 0
+        },
+        "charged_usd": 0.00014902500000000003
+      },
+      "r000031732": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 96,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033342720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 592,
+          "prefill_cached": 0,
+          "prefill_uncached": 96,
+          "trained": 0
+        },
+        "charged_usd": 0.000506544
+      },
+      "r000031733": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "reserved_usd": 0.000838668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "charged_usd": 0.000838668
+      },
+      "r000031734": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 22,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008329680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 100,
+          "prefill_cached": 0,
+          "prefill_uncached": 22,
+          "trained": 0
+        },
+        "charged_usd": 8.73e-05
+      },
+      "r000031735": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "reserved_usd": 0.003335172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 276,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "charged_usd": 0.000252432
+      },
+      "r000031736": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 71,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033267720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 148,
+          "prefill_cached": 0,
+          "prefill_uncached": 71,
+          "trained": 0
+        },
+        "charged_usd": 0.00014073600000000003
+      },
+      "r000031737": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "reserved_usd": 0.003328272,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 544,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "charged_usd": 0.0004618080000000001
+      },
+      "r000031738": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033303720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 330,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "charged_usd": 0.00029120999999999997
+      },
+      "r000031739": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 153,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033513720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 728,
+          "prefill_cached": 0,
+          "prefill_uncached": 153,
+          "trained": 0
+        },
+        "charged_usd": 0.0006333959999999999
+      },
+      "r000031740": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 73,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033273720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 121,
+          "prefill_cached": 0,
+          "prefill_uncached": 73,
+          "trained": 0
+        },
+        "charged_usd": 0.000119547
+      },
+      "r000031741": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 133,
+          "trained": 0
+        },
+        "reserved_usd": 0.003345372,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1035,
+          "prefill_cached": 0,
+          "prefill_uncached": 133,
+          "trained": 0
+        },
+        "charged_usd": 0.000875145
+      },
+      "r000031742": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 258,
+          "trained": 0
+        },
+        "reserved_usd": 0.000903768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 4,
+          "prefill_cached": 0,
+          "prefill_uncached": 258,
+          "trained": 0
+        },
+        "charged_usd": 8.062799999999999e-05
+      },
+      "r000031743": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 85,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008518680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 85,
+          "trained": 0
+        },
+        "charged_usd": 0.0008518680000000001
+      },
+      "r000031744": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "reserved_usd": 0.003326472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 310,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "charged_usd": 0.00027117
+      },
+      "r000031745": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 86,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033312720000000006,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 134,
+          "prefill_cached": 0,
+          "prefill_uncached": 86,
+          "trained": 0
+        },
+        "charged_usd": 0.000133938
+      },
+      "r000031746": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 57,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008434680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 276,
+          "prefill_cached": 0,
+          "prefill_uncached": 57,
+          "trained": 0
+        },
+        "charged_usd": 0.00023983200000000002
+      },
+      "r000031747": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 128,
+          "trained": 0
+        },
+        "reserved_usd": 0.000864768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 42,
+          "prefill_cached": 0,
+          "prefill_uncached": 128,
+          "trained": 0
+        },
+        "charged_usd": 7.229400000000001e-05
+      },
+      "r000031748": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "reserved_usd": 0.003327072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 106,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "charged_usd": 0.000107142
+      },
+      "r000031749": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "reserved_usd": 0.000848868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 23,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "charged_usd": 4.1061e-05
+      },
+      "r000031750": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 211,
+          "trained": 0
+        },
+        "reserved_usd": 0.000889668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 191,
+          "prefill_cached": 0,
+          "prefill_uncached": 211,
+          "trained": 0
+        },
+        "charged_usd": 0.000217437
+      },
+      "r000031751": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "reserved_usd": 0.000849168,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 597,
+          "prefill_cached": 0,
+          "prefill_uncached": 76,
+          "trained": 0
+        },
+        "charged_usd": 0.0005045790000000001
+      },
+      "r000031752": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033300720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 155,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "charged_usd": 0.00014968500000000001
+      },
+      "r000031753": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "reserved_usd": 0.003326472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 117,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "charged_usd": 0.00011541900000000001
+      },
+      "r000031754": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "reserved_usd": 0.003326472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 140,
+          "prefill_cached": 0,
+          "prefill_uncached": 70,
+          "trained": 0
+        },
+        "charged_usd": 0.00013398000000000001
+      },
+      "r000031755": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 103,
+          "trained": 0
+        },
+        "reserved_usd": 0.003336372,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 295,
+          "prefill_cached": 0,
+          "prefill_uncached": 103,
+          "trained": 0
+        },
+        "charged_usd": 0.000268965
+      },
+      "r000031756": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 285,
+          "trained": 0
+        },
+        "reserved_usd": 0.000911868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 565,
+          "prefill_cached": 0,
+          "prefill_uncached": 285,
+          "trained": 0
+        },
+        "charged_usd": 0.000541455
+      },
+      "r000031757": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "reserved_usd": 0.000838668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 115,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "charged_usd": 0.000105105
+      },
+      "r000031758": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 93,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033333720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 217,
+          "prefill_cached": 0,
+          "prefill_uncached": 93,
+          "trained": 0
+        },
+        "charged_usd": 0.000203019
+      },
+      "r000031759": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 162,
+          "trained": 0
+        },
+        "reserved_usd": 0.003354072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 597,
+          "prefill_cached": 0,
+          "prefill_uncached": 162,
+          "trained": 0
+        },
+        "charged_usd": 0.000530379
+      },
+      "r000031760": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 407,
+          "trained": 0
+        },
+        "reserved_usd": 0.000948468,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 96,
+          "prefill_cached": 0,
+          "prefill_uncached": 407,
+          "trained": 0
+        },
+        "charged_usd": 0.000199572
+      },
+      "r000031761": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 175,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008788680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 216,
+          "prefill_cached": 0,
+          "prefill_uncached": 175,
+          "trained": 0
+        },
+        "charged_usd": 0.000226812
+      },
+      "r000031762": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 50,
+          "trained": 0
+        },
+        "reserved_usd": 0.000841368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 25,
+          "prefill_cached": 0,
+          "prefill_uncached": 50,
+          "trained": 0
+        },
+        "charged_usd": 3.5174999999999994e-05
+      },
+      "r000031763": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 51,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033207720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 585,
+          "prefill_cached": 0,
+          "prefill_uncached": 51,
+          "trained": 0
+        },
+        "charged_usd": 0.00048739500000000006
+      },
+      "r000031764": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 39,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008380680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 8,
+          "prefill_cached": 0,
+          "prefill_uncached": 39,
+          "trained": 0
+        },
+        "charged_usd": 1.8156e-05
+      },
+      "r000031765": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 1140,
+          "trained": 0
+        },
+        "reserved_usd": 0.001168368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 13,
+          "prefill_cached": 0,
+          "prefill_uncached": 1140,
+          "trained": 0
+        },
+        "charged_usd": 0.00035249099999999997
+      },
+      "r000031766": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033300720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1025,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "charged_usd": 0.0008517750000000001
+      },
+      "r000031767": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033300720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 405,
+          "prefill_cached": 0,
+          "prefill_uncached": 82,
+          "trained": 0
+        },
+        "charged_usd": 0.00035143500000000004
+      },
+      "r000031768": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 220,
+          "trained": 0
+        },
+        "reserved_usd": 0.000892368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 302,
+          "prefill_cached": 0,
+          "prefill_uncached": 220,
+          "trained": 0
+        },
+        "charged_usd": 0.00030971400000000005
+      },
+      "r000031769": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 60,
+          "trained": 0
+        },
+        "reserved_usd": 0.003323472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 793,
+          "prefill_cached": 0,
+          "prefill_uncached": 60,
+          "trained": 0
+        },
+        "charged_usd": 0.000657951
+      },
+      "r000031770": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033306720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 436,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "charged_usd": 0.000377052
+      },
+      "r000031771": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 68,
+          "trained": 0
+        },
+        "reserved_usd": 0.003325872,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 77,
+          "prefill_cached": 0,
+          "prefill_uncached": 68,
+          "trained": 0
+        },
+        "charged_usd": 8.2539e-05
+      },
+      "r000031772": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 347,
+          "trained": 0
+        },
+        "reserved_usd": 0.000930468,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 41,
+          "prefill_cached": 0,
+          "prefill_uncached": 347,
+          "trained": 0
+        },
+        "charged_usd": 0.000137187
+      },
+      "r000031773": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "reserved_usd": 0.000838668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 108,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "charged_usd": 9.9456e-05
+      },
+      "r000031774": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 23,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008332680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 247,
+          "prefill_cached": 0,
+          "prefill_uncached": 23,
+          "trained": 0
+        },
+        "charged_usd": 0.00020622900000000002
+      },
+      "r000031775": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 104,
+          "trained": 0
+        },
+        "reserved_usd": 0.003336672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 109,
+          "prefill_cached": 0,
+          "prefill_uncached": 104,
+          "trained": 0
+        },
+        "charged_usd": 0.00011916300000000001
+      },
+      "r000031776": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 364,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009355680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 12,
+          "prefill_cached": 0,
+          "prefill_uncached": 364,
+          "trained": 0
+        },
+        "charged_usd": 0.000118884
+      },
+      "r000031777": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 58,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008437680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 464,
+          "prefill_cached": 0,
+          "prefill_uncached": 58,
+          "trained": 0
+        },
+        "charged_usd": 0.00039184800000000003
+      },
+      "r000031778": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 132,
+          "trained": 0
+        },
+        "reserved_usd": 0.003345072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 145,
+          "prefill_cached": 0,
+          "prefill_uncached": 132,
+          "trained": 0
+        },
+        "charged_usd": 0.000156615
+      },
+      "r000031779": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 131,
+          "trained": 0
+        },
+        "reserved_usd": 0.003344772,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 967,
+          "prefill_cached": 0,
+          "prefill_uncached": 131,
+          "trained": 0
+        },
+        "charged_usd": 0.000819669
+      },
+      "r000031780": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 113,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008602680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 114,
+          "prefill_cached": 0,
+          "prefill_uncached": 113,
+          "trained": 0
+        },
+        "charged_usd": 0.000125898
+      },
+      "r000031781": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 98,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033348720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 135,
+          "prefill_cached": 0,
+          "prefill_uncached": 98,
+          "trained": 0
+        },
+        "charged_usd": 0.000138345
+      },
+      "r000031782": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008560680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 683,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "charged_usd": 0.0005808810000000001
+      },
+      "r000031783": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 144,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008695680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 87,
+          "prefill_cached": 0,
+          "prefill_uncached": 144,
+          "trained": 0
+        },
+        "charged_usd": 0.000113409
+      },
+      "r000031784": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "reserved_usd": 0.003335172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 106,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "charged_usd": 0.000115242
+      },
+      "r000031785": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 864,
+          "trained": 0
+        },
+        "reserved_usd": 0.001085568,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 380,
+          "prefill_cached": 0,
+          "prefill_uncached": 864,
+          "trained": 0
+        },
+        "charged_usd": 0.0005658600000000001
+      },
+      "r000031786": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033189720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 277,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "charged_usd": 0.000237039
+      },
+      "r000031787": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 143,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033483720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 263,
+          "prefill_cached": 0,
+          "prefill_uncached": 143,
+          "trained": 0
+        },
+        "charged_usd": 0.000255141
+      },
+      "r000031788": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 121,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033417720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 255,
+          "prefill_cached": 0,
+          "prefill_uncached": 121,
+          "trained": 0
+        },
+        "charged_usd": 0.00024208500000000004
+      },
+      "r000031789": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 143,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008692680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 8,
+          "prefill_cached": 0,
+          "prefill_uncached": 143,
+          "trained": 0
+        },
+        "charged_usd": 4.9356e-05
+      },
+      "r000031790": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033330720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 71,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "charged_usd": 8.489700000000001e-05
+      },
+      "r000031791": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 289,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009130680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 364,
+          "prefill_cached": 0,
+          "prefill_uncached": 289,
+          "trained": 0
+        },
+        "charged_usd": 0.000380448
+      },
+      "r000031792": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 97,
+          "trained": 0
+        },
+        "reserved_usd": 0.003334572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 79,
+          "prefill_cached": 0,
+          "prefill_uncached": 97,
+          "trained": 0
+        },
+        "charged_usd": 9.285300000000001e-05
+      },
+      "r000031793": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 89,
+          "trained": 0
+        },
+        "reserved_usd": 0.003332172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 370,
+          "prefill_cached": 0,
+          "prefill_uncached": 89,
+          "trained": 0
+        },
+        "charged_usd": 0.00032529
+      },
+      "r000031794": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 127,
+          "trained": 0
+        },
+        "reserved_usd": 0.003343572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 343,
+          "prefill_cached": 0,
+          "prefill_uncached": 127,
+          "trained": 0
+        },
+        "charged_usd": 0.0003149010000000001
+      },
+      "r000031795": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 139,
+          "trained": 0
+        },
+        "reserved_usd": 0.000868068,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 730,
+          "prefill_cached": 0,
+          "prefill_uncached": 139,
+          "trained": 0
+        },
+        "charged_usd": 0.0006308100000000001
+      },
+      "r000031796": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "reserved_usd": 0.003328572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 212,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "charged_usd": 0.000194184
+      },
+      "r000031797": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033279720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1229,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "charged_usd": 0.001014303
+      },
+      "r000031798": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 48,
+          "trained": 0
+        },
+        "reserved_usd": 0.000840768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 185,
+          "prefill_cached": 0,
+          "prefill_uncached": 48,
+          "trained": 0
+        },
+        "charged_usd": 0.00016369500000000002
+      },
+      "r000031799": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 131,
+          "trained": 0
+        },
+        "reserved_usd": 0.003344772,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 258,
+          "prefill_cached": 0,
+          "prefill_uncached": 131,
+          "trained": 0
+        },
+        "charged_usd": 0.00024750600000000004
+      },
+      "r000031800": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "reserved_usd": 0.003327072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 138,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "charged_usd": 0.00013296600000000001
+      },
+      "r000031801": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 106,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033372720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 156,
+          "prefill_cached": 0,
+          "prefill_uncached": 106,
+          "trained": 0
+        },
+        "charged_usd": 0.000157692
+      },
+      "r000031802": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 112,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033390720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 139,
+          "prefill_cached": 0,
+          "prefill_uncached": 112,
+          "trained": 0
+        },
+        "charged_usd": 0.000145773
+      },
+      "r000031803": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 91,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033327720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 463,
+          "prefill_cached": 0,
+          "prefill_uncached": 91,
+          "trained": 0
+        },
+        "charged_usd": 0.00040094100000000004
+      },
+      "r000031804": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008512680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "charged_usd": 0.0008512680000000001
+      },
+      "r000031805": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 1195,
+          "trained": 0
+        },
+        "reserved_usd": 0.001184868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 590,
+          "prefill_cached": 0,
+          "prefill_uncached": 1195,
+          "trained": 0
+        },
+        "charged_usd": 0.0008346300000000002
+      },
+      "r000031806": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "reserved_usd": 0.000849468,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 303,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "charged_usd": 0.00026762100000000006
+      },
+      "r000031807": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 120,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008623680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 393,
+          "prefill_cached": 0,
+          "prefill_uncached": 120,
+          "trained": 0
+        },
+        "charged_usd": 0.000353151
+      },
+      "r000031808": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 94,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008545680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 204,
+          "prefill_cached": 0,
+          "prefill_uncached": 94,
+          "trained": 0
+        },
+        "charged_usd": 0.000192828
+      },
+      "r000031809": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 104,
+          "trained": 0
+        },
+        "reserved_usd": 0.003336672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 222,
+          "prefill_cached": 0,
+          "prefill_uncached": 104,
+          "trained": 0
+        },
+        "charged_usd": 0.00021035400000000003
+      },
+      "r000031810": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 292,
+          "trained": 0
+        },
+        "reserved_usd": 0.000913968,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 80,
+          "prefill_cached": 0,
+          "prefill_uncached": 292,
+          "trained": 0
+        },
+        "charged_usd": 0.00015216
+      },
+      "r000031811": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 78,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033288720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 107,
+          "prefill_cached": 0,
+          "prefill_uncached": 78,
+          "trained": 0
+        },
+        "charged_usd": 0.000109749
+      },
+      "r000031812": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033330720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 496,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "charged_usd": 0.0004278720000000001
+      },
+      "r000031813": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 88,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033318720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 192,
+          "prefill_cached": 0,
+          "prefill_uncached": 88,
+          "trained": 0
+        },
+        "charged_usd": 0.00018134400000000003
+      },
+      "r000031814": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 44,
+          "trained": 0
+        },
+        "reserved_usd": 0.003318672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 265,
+          "prefill_cached": 0,
+          "prefill_uncached": 44,
+          "trained": 0
+        },
+        "charged_usd": 0.00022705500000000001
+      },
+      "r000031815": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 85,
+          "trained": 0
+        },
+        "reserved_usd": 0.003330972,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 362,
+          "prefill_cached": 0,
+          "prefill_uncached": 85,
+          "trained": 0
+        },
+        "charged_usd": 0.000317634
+      },
+      "r000031816": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "reserved_usd": 0.000857868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 181,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "charged_usd": 0.000177567
+      },
+      "r000031817": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 71,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033267720000000004,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 126,
+          "prefill_cached": 0,
+          "prefill_uncached": 71,
+          "trained": 0
+        },
+        "charged_usd": 0.000122982
+      },
+      "r000031818": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 124,
+          "trained": 0
+        },
+        "reserved_usd": 0.003342672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 490,
+          "prefill_cached": 0,
+          "prefill_uncached": 124,
+          "trained": 0
+        },
+        "charged_usd": 0.00043263
+      },
+      "r000031819": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 37,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033165720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 173,
+          "prefill_cached": 0,
+          "prefill_uncached": 37,
+          "trained": 0
+        },
+        "charged_usd": 0.00015071100000000001
+      },
+      "r000031820": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 285,
+          "trained": 0
+        },
+        "reserved_usd": 0.000911868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 28,
+          "prefill_cached": 0,
+          "prefill_uncached": 285,
+          "trained": 0
+        },
+        "charged_usd": 0.000108096
+      },
+      "r000031821": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "reserved_usd": 0.003327072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 193,
+          "prefill_cached": 0,
+          "prefill_uncached": 72,
+          "trained": 0
+        },
+        "charged_usd": 0.000177351
+      },
+      "r000031822": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033303720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 428,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "charged_usd": 0.000370296
+      },
+      "r000031823": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 115,
+          "trained": 0
+        },
+        "reserved_usd": 0.003339972,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 268,
+          "prefill_cached": 0,
+          "prefill_uncached": 115,
+          "trained": 0
+        },
+        "charged_usd": 0.000250776
+      },
+      "r000031824": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 398,
+          "trained": 0
+        },
+        "reserved_usd": 0.000945768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 398,
+          "trained": 0
+        },
+        "charged_usd": 0.000945768
+      },
+      "r000031825": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 1488,
+          "trained": 0
+        },
+        "reserved_usd": 0.001272768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 111,
+          "prefill_cached": 0,
+          "prefill_uncached": 1488,
+          "trained": 0
+        },
+        "charged_usd": 0.000535977
+      },
+      "r000031826": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 182,
+          "trained": 0
+        },
+        "reserved_usd": 0.003360072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 409,
+          "prefill_cached": 0,
+          "prefill_uncached": 182,
+          "trained": 0
+        },
+        "charged_usd": 0.0003846630000000001
+      },
+      "r000031827": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 314,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009205680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 74,
+          "prefill_cached": 0,
+          "prefill_uncached": 314,
+          "trained": 0
+        },
+        "charged_usd": 0.000153918
+      },
+      "r000031828": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 54,
+          "trained": 0
+        },
+        "reserved_usd": 0.003321672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 207,
+          "prefill_cached": 0,
+          "prefill_uncached": 54,
+          "trained": 0
+        },
+        "charged_usd": 0.000183249
+      },
+      "r000031829": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "reserved_usd": 0.000839868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 526,
+          "prefill_cached": 0,
+          "prefill_uncached": 45,
+          "trained": 0
+        },
+        "charged_usd": 0.000437982
+      },
+      "r000031830": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 60,
+          "trained": 0
+        },
+        "reserved_usd": 0.003323472,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 365,
+          "prefill_cached": 0,
+          "prefill_uncached": 60,
+          "trained": 0
+        },
+        "charged_usd": 0.000312555
+      },
+      "r000031831": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033330720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 288,
+          "prefill_cached": 0,
+          "prefill_uncached": 92,
+          "trained": 0
+        },
+        "charged_usd": 0.000260016
+      },
+      "r000031832": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 55,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008428680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 148,
+          "prefill_cached": 0,
+          "prefill_uncached": 55,
+          "trained": 0
+        },
+        "charged_usd": 0.000135936
+      },
+      "r000031833": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 62,
+          "trained": 0
+        },
+        "reserved_usd": 0.003324072,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 575,
+          "prefill_cached": 0,
+          "prefill_uncached": 62,
+          "trained": 0
+        },
+        "charged_usd": 0.00048262500000000004
+      },
+      "r000031834": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "reserved_usd": 0.003336972,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 159,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "charged_usd": 0.00015981300000000002
+      },
+      "r000031835": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 128,
+          "trained": 0
+        },
+        "reserved_usd": 0.000864768,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 171,
+          "prefill_cached": 0,
+          "prefill_uncached": 128,
+          "trained": 0
+        },
+        "charged_usd": 0.000176397
+      },
+      "r000031836": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 55,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033219720000000003,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 550,
+          "prefill_cached": 0,
+          "prefill_uncached": 55,
+          "trained": 0
+        },
+        "charged_usd": 0.00046035000000000005
+      },
+      "r000031837": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "reserved_usd": 0.003335172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 262,
+          "prefill_cached": 0,
+          "prefill_uncached": 99,
+          "trained": 0
+        },
+        "charged_usd": 0.00024113400000000003
+      },
+      "r000031838": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 64,
+          "trained": 0
+        },
+        "reserved_usd": 0.003324672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 71,
+          "prefill_cached": 0,
+          "prefill_uncached": 64,
+          "trained": 0
+        },
+        "charged_usd": 7.6497e-05
+      },
+      "r000031839": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 379,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009400680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 442,
+          "prefill_cached": 0,
+          "prefill_uncached": 379,
+          "trained": 0
+        },
+        "charged_usd": 0.000470394
+      },
+      "r000031840": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 96,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033342720000000005,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 429,
+          "prefill_cached": 0,
+          "prefill_uncached": 96,
+          "trained": 0
+        },
+        "charged_usd": 0.00037500300000000006
+      },
+      "r000031841": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033279720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 92,
+          "prefill_cached": 0,
+          "prefill_uncached": 75,
+          "trained": 0
+        },
+        "charged_usd": 9.6744e-05
+      },
+      "r000031842": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 24,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008335680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 375,
+          "prefill_cached": 0,
+          "prefill_uncached": 24,
+          "trained": 0
+        },
+        "charged_usd": 0.000309825
+      },
+      "r000031843": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 127,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008644680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 333,
+          "prefill_cached": 0,
+          "prefill_uncached": 127,
+          "trained": 0
+        },
+        "charged_usd": 0.00030683100000000003
+      },
+      "r000031844": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 215,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008908680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 52,
+          "prefill_cached": 0,
+          "prefill_uncached": 215,
+          "trained": 0
+        },
+        "charged_usd": 0.000106464
+      },
+      "r000031845": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "reserved_usd": 0.003328572,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 342,
+          "prefill_cached": 0,
+          "prefill_uncached": 77,
+          "trained": 0
+        },
+        "charged_usd": 0.0002990940000000001
+      },
+      "r000031846": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 195,
+          "trained": 0
+        },
+        "reserved_usd": 0.000884868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 57,
+          "prefill_cached": 0,
+          "prefill_uncached": 195,
+          "trained": 0
+        },
+        "charged_usd": 0.00010449899999999999
+      },
+      "r000031847": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 335,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009268680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 142,
+          "prefill_cached": 0,
+          "prefill_uncached": 335,
+          "trained": 0
+        },
+        "charged_usd": 0.00021509399999999998
+      },
+      "r000031848": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008512680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 481,
+          "prefill_cached": 0,
+          "prefill_uncached": 83,
+          "trained": 0
+        },
+        "charged_usd": 0.000413067
+      },
+      "r000031849": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 94,
+          "trained": 0
+        },
+        "reserved_usd": 0.003333672,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 172,
+          "prefill_cached": 0,
+          "prefill_uncached": 94,
+          "trained": 0
+        },
+        "charged_usd": 0.000167004
+      },
+      "r000031850": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 558,
+          "trained": 0
+        },
+        "reserved_usd": 0.0009937680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 40,
+          "prefill_cached": 0,
+          "prefill_uncached": 558,
+          "trained": 0
+        },
+        "charged_usd": 0.00019968
+      },
+      "r000031851": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 53,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008422680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 31,
+          "prefill_cached": 0,
+          "prefill_uncached": 53,
+          "trained": 0
+        },
+        "charged_usd": 4.0917e-05
+      },
+      "r000031852": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 789,
+          "trained": 0
+        },
+        "reserved_usd": 0.001063068,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 142,
+          "prefill_cached": 0,
+          "prefill_uncached": 789,
+          "trained": 0
+        },
+        "charged_usd": 0.000351294
+      },
+      "r000031853": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 245,
+          "trained": 0
+        },
+        "reserved_usd": 0.0008998680000000001,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 56,
+          "prefill_cached": 0,
+          "prefill_uncached": 245,
+          "trained": 0
+        },
+        "charged_usd": 0.00011869200000000001
+      },
+      "r000031854": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 69,
+          "trained": 0
+        },
+        "reserved_usd": 0.003326172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 69,
+          "prefill_cached": 0,
+          "prefill_uncached": 69,
+          "trained": 0
+        },
+        "charged_usd": 7.6383e-05
+      },
+      "r000031855": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "reserved_usd": 0.000838668,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 530,
+          "prefill_cached": 0,
+          "prefill_uncached": 41,
+          "trained": 0
+        },
+        "charged_usd": 0.00044001000000000006
+      },
+      "r000031856": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "reserved_usd": 0.000857868,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 73,
+          "prefill_cached": 0,
+          "prefill_uncached": 105,
+          "trained": 0
+        },
+        "charged_usd": 9.0411e-05
+      },
+      "r000031857": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 139,
+          "trained": 0
+        },
+        "reserved_usd": 0.003347172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 501,
+          "prefill_cached": 0,
+          "prefill_uncached": 139,
+          "trained": 0
+        },
+        "charged_usd": 0.000446007
+      },
+      "r000031858": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 89,
+          "trained": 0
+        },
+        "reserved_usd": 0.003332172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 149,
+          "prefill_cached": 0,
+          "prefill_uncached": 89,
+          "trained": 0
+        },
+        "charged_usd": 0.00014694300000000002
+      },
+      "r000031859": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 103,
+          "trained": 0
+        },
+        "reserved_usd": 0.003336372,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 389,
+          "prefill_cached": 0,
+          "prefill_uncached": 103,
+          "trained": 0
+        },
+        "charged_usd": 0.00034482299999999996
+      },
+      "r000031860": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 69,
+          "trained": 0
+        },
+        "reserved_usd": 0.003326172,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 431,
+          "prefill_cached": 0,
+          "prefill_uncached": 69,
+          "trained": 0
+        },
+        "charged_usd": 0.000368517
+      },
+      "r000031861": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 929,
+          "trained": 0
+        },
+        "reserved_usd": 0.001105068,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 504,
+          "prefill_cached": 0,
+          "prefill_uncached": 929,
+          "trained": 0
+        },
+        "charged_usd": 0.000685428
+      },
+      "r000031862": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 68,
+          "trained": 0
+        },
+        "reserved_usd": 0.003325872,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 94,
+          "prefill_cached": 0,
+          "prefill_uncached": 68,
+          "trained": 0
+        },
+        "charged_usd": 9.625800000000001e-05
+      },
+      "r000031863": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 290,
+          "trained": 0
+        },
+        "reserved_usd": 0.000913368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 290,
+          "trained": 0
+        },
+        "charged_usd": 0.000913368
+      },
+      "r000031864": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "reserved_usd": 0.0033306720000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 388,
+          "prefill_cached": 0,
+          "prefill_uncached": 84,
+          "trained": 0
+        },
+        "charged_usd": 0.000338316
+      },
+      "r000031865": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 63,
+          "trained": 0
+        },
+        "reserved_usd": 0.000845268,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 212,
+          "prefill_cached": 0,
+          "prefill_uncached": 63,
+          "trained": 0
+        },
+        "charged_usd": 0.000189984
+      },
+      "r000031866": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 940,
+          "trained": 0
+        },
+        "reserved_usd": 0.001108368,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 91,
+          "prefill_cached": 0,
+          "prefill_uncached": 940,
+          "trained": 0
+        },
+        "charged_usd": 0.000355437
+      },
+      "r000031867": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 4096,
+          "prefill_cached": 0,
+          "prefill_uncached": 66,
+          "trained": 0
+        },
+        "reserved_usd": 0.003325272,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 316,
+          "prefill_cached": 0,
+          "prefill_uncached": 66,
+          "trained": 0
+        },
+        "charged_usd": 0.00027481200000000004
+      },
+      "r000031868": {
+        "phase": "training",
+        "status": "settled",
+        "reserved_usage": {
+          "sampled": 1024,
+          "prefill_cached": 0,
+          "prefill_uncached": 1292,
+          "trained": 0
+        },
+        "reserved_usd": 0.0012139680000000002,
+        "actual_known": true,
+        "charged_usage": {
+          "sampled": 24,
+          "prefill_cached": 0,
+          "prefill_uncached": 1292,
+          "trained": 0
+        },
+        "charged_usd": 0.00040696799999999996
+      }
+    },
+    "next_id": 31869,
+    "halted": false,
+    "halt_reason": null
+  },
+  "algorithm": "Group population-std advantages, tokenwise clipped PPO, sequence-mean reduction, frozen1250 centeredKL reward shaping"
+}

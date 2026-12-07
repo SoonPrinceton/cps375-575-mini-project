@@ -34,3 +34,4 @@ data/*
 
 !data/distill
 !data/distill_coding_reasoning
+!data/grpo_formal_20261206

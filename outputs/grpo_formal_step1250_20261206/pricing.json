@@ -1,0 +1,6 @@
+{
+  "prefill_usd_per_million": 0.3,
+  "cached_prefill_usd_per_million": 0.06,
+  "sample_usd_per_million": 0.807,
+  "train_usd_per_million": 1.463
+}
